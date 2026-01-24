@@ -1,0 +1,34 @@
+export type SportType = 'football' | 'basketball';
+export type ConfidenceLevel = 'low' | 'medium' | 'high';
+export type PickStatus = 'pending' | 'won' | 'lost' | 'void';
+export type AppRole = 'admin' | 'user';
+
+export interface Pick {
+  id: string;
+  sport: SportType;
+  home_team: string;
+  away_team: string;
+  league: string;
+  match_date: string;
+  bet_type: string;
+  odds: number;
+  confidence: ConfidenceLevel;
+  analysis: string | null;
+  status: PickStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Favorite {
+  id: string;
+  user_id: string;
+  pick_id: string;
+  created_at: string;
+}
+
+export interface UserRole {
+  id: string;
+  user_id: string;
+  role: AppRole;
+  created_at: string;
+}
