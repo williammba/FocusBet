@@ -1,0 +1,82 @@
+import { Navbar } from '@/components/layout/Navbar';
+import { PickCard } from '@/components/picks/PickCard';
+import { useFavoritePicks } from '@/hooks/useFavorites';
+import { useAuth } from '@/contexts/AuthContext';
+import { Navigate } from 'react-router-dom';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Star, AlertCircle } from 'lucide-react';
+
+const Favoris = () => {
+  const { user, loading: authLoading } = useAuth();
+  const { data: picks, isLoading, error } = useFavoritePicks();
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="container mx-auto px-4 py-8">
+          <div className="space-y-4">
+            {[1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-48 w-full rounded-lg" />
+            ))}
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main className="container mx-auto px-4 py-8">
+        <div className="mb-8">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/20">
+            <Star className="h-6 w-6 text-accent fill-accent" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-bold">Mes Favoris</h1>
+              <p className="text-muted-foreground">
+                Retrouvez tous vos pronostics sauvegardés
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {isLoading ? (
+          <div className="space-y-4">
+            {[1, 2, 3].map((i) => (
+              <Skeleton key={i} className="h-48 w-full rounded-lg" />
+            ))}
+          </div>
+        ) : error ? (
+          <div className="flex flex-col items-center justify-center py-12 text-center">
+            <AlertCircle className="h-12 w-12 text-destructive mb-4" />
+            <h3 className="text-lg font-semibold">Erreur de chargement</h3>
+            <p className="text-muted-foreground">Impossible de charger vos favoris.</p>
+          </div>
+        ) : !picks || picks.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-12 text-center">
+            <Star className="h-12 w-12 text-muted-foreground mb-4" />
+            <h3 className="text-lg font-semibold">Aucun favori</h3>
+            <p className="text-muted-foreground">
+              Vous n'avez pas encore ajouté de pronostic à vos favoris.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2">
+            {picks.map((pick) => (
+              <PickCard key={pick.id} pick={pick} />
+            ))}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default Favoris;

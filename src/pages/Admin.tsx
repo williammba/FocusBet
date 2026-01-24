@@ -1,0 +1,75 @@
+import { Navbar } from '@/components/layout/Navbar';
+import { PickForm } from '@/components/admin/PickForm';
+import { AdminPicksList } from '@/components/admin/AdminPicksList';
+import { useAuth } from '@/contexts/AuthContext';
+import { Navigate } from 'react-router-dom';
+import { Shield, AlertTriangle } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+
+const Admin = () => {
+  const { user, isAdmin, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="container mx-auto px-4 py-8">
+          <div className="flex items-center justify-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="container mx-auto px-4 py-8">
+          <Card className="max-w-md mx-auto">
+            <CardContent className="flex flex-col items-center justify-center py-12 text-center">
+              <AlertTriangle className="h-12 w-12 text-destructive mb-4" />
+              <h2 className="text-xl font-semibold mb-2">Accès refusé</h2>
+              <p className="text-muted-foreground">
+                Vous n'avez pas les permissions nécessaires pour accéder à cette page.
+              </p>
+            </CardContent>
+          </Card>
+        </main>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <main className="container mx-auto px-4 py-8">
+        <div className="mb-8">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+              <Shield className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">Administration</h1>
+              <p className="text-muted-foreground">
+                Gérez les pronostics de l'application
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-8">
+          <PickForm />
+          <AdminPicksList />
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default Admin;
