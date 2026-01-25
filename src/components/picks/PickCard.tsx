@@ -20,10 +20,27 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
 
   const statusConfig = {
     pending: { label: 'En attente', bg: 'bg-amber-400', text: 'text-amber-950' },
-    won: { label: 'Gagné ✓', bg: 'bg-green-500', text: 'text-white' },
-    lost: { label: 'Perdu ✗', bg: 'bg-red-500', text: 'text-white' },
-    void: { label: 'Annulé', bg: 'bg-gray-400', text: 'text-gray-900' },
+    won: { label: 'Gagné ✓', bg: 'bg-success', text: 'text-success-foreground' },
+    lost: { label: 'Perdu ✗', bg: 'bg-destructive', text: 'text-destructive-foreground' },
+    void: { label: 'Annulé', bg: 'bg-muted', text: 'text-muted-foreground' },
   };
+
+  const sportConfig = {
+    football: {
+      gradient: 'from-football/10 via-transparent to-transparent',
+      accent: 'text-football',
+      border: 'border-l-4 border-l-football',
+      icon: '⚽',
+    },
+    basketball: {
+      gradient: 'from-basketball/10 via-transparent to-transparent',
+      accent: 'text-basketball',
+      border: 'border-l-4 border-l-basketball',
+      icon: '🏀',
+    },
+  };
+
+  const sport = sportConfig[pick.sport];
 
   const handleToggleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -34,17 +51,18 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
   const matchDate = new Date(pick.match_date);
 
   return (
-    <Card className="group overflow-hidden bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-0">
+    <Card className={`group overflow-hidden bg-gradient-to-br ${sport.gradient} bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${sport.border}`}>
       {/* Header */}
       <div className="flex items-center justify-between px-4 pt-4 pb-2">
         <div className="flex items-center gap-2">
+          <span className="text-xl">{sport.icon}</span>
           <Trophy className="h-5 w-5 text-amber-500" />
-          <span className="font-semibold text-primary">{pick.league}</span>
+          <span className={`font-semibold ${sport.accent}`}>{pick.league}</span>
         </div>
         
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-            <span className="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded font-medium">
+            <span className="bg-destructive text-destructive-foreground text-xs px-1.5 py-0.5 rounded font-medium">
               {format(matchDate, 'MMM.dd', { locale: fr })}
             </span>
             <span className="flex items-center gap-1">
@@ -84,8 +102,8 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
       {/* Footer */}
       <div className="flex items-center justify-between px-4 pb-4 gap-3">
         {/* Odds */}
-        <div className="flex items-center gap-1.5 bg-amber-100 dark:bg-amber-500/20 px-3 py-2 rounded-lg">
-          <DollarSign className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+        <div className={`flex items-center gap-1.5 bg-amber-500/20 px-3 py-2 rounded-lg`}>
+          <DollarSign className="h-5 w-5 text-amber-500" />
           <span className="font-bold text-foreground">{pick.odds.toFixed(2)}</span>
         </div>
 
