@@ -1,10 +1,8 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
 import { Pick } from '@/types/database';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFavorites, useToggleFavorite } from '@/hooks/useFavorites';
-import { Star, Calendar, TrendingUp, Info } from 'lucide-react';
+import { Star, Clock, Trophy, DollarSign } from 'lucide-react';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 
@@ -20,107 +18,98 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
 
   const isFavorite = favorites.includes(pick.id);
 
-  const confidenceColors = {
-    low: 'bg-yellow-500/10 text-yellow-600 border-yellow-500/20',
-    medium: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
-    high: 'bg-green-500/10 text-green-600 border-green-500/20',
+  const statusConfig = {
+    pending: { label: 'En attente', bg: 'bg-amber-400', text: 'text-amber-950' },
+    won: { label: 'Gagné ✓', bg: 'bg-green-500', text: 'text-white' },
+    lost: { label: 'Perdu ✗', bg: 'bg-red-500', text: 'text-white' },
+    void: { label: 'Annulé', bg: 'bg-gray-400', text: 'text-gray-900' },
   };
 
-  const confidenceLabels = {
-    low: 'Confiance Faible',
-    medium: 'Confiance Moyenne',
-    high: 'Confiance Élevée',
-  };
-
-  const statusColors = {
-    pending: 'bg-muted text-muted-foreground',
-    won: 'bg-green-500/10 text-green-600',
-    lost: 'bg-red-500/10 text-red-600',
-    void: 'bg-gray-500/10 text-gray-600',
-  };
-
-  const statusLabels = {
-    pending: 'En attente',
-    won: 'Gagné ✓',
-    lost: 'Perdu ✗',
-    void: 'Annulé',
-  };
-
-  const handleToggleFavorite = () => {
+  const handleToggleFavorite = (e: React.MouseEvent) => {
+    e.stopPropagation();
     if (!user) return;
     toggleFavorite({ pickId: pick.id, isFavorite });
   };
 
+  const matchDate = new Date(pick.match_date);
+
   return (
-    <Card className="group overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1">
-      <CardContent className="p-0">
-        {/* Header with league and date */}
-        <div className="flex items-center justify-between border-b bg-muted/30 px-4 py-3">
-          <Badge variant="outline" className="font-medium">
-            {pick.league}
-          </Badge>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Calendar className="h-4 w-4" />
-            {format(new Date(pick.match_date), 'PPP à HH:mm', { locale: fr })}
-          </div>
+    <Card className="group overflow-hidden bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-0">
+      {/* Header */}
+      <div className="flex items-center justify-between px-4 pt-4 pb-2">
+        <div className="flex items-center gap-2">
+          <Trophy className="h-5 w-5 text-amber-500" />
+          <span className="font-semibold text-primary">{pick.league}</span>
         </div>
-
-        {/* Teams */}
-        <div className="px-4 py-5">
-          <div className="flex items-center justify-center gap-4 text-lg font-semibold">
-            <span className="text-right flex-1">{pick.home_team}</span>
-            <span className="text-muted-foreground text-sm font-normal">vs</span>
-            <span className="text-left flex-1">{pick.away_team}</span>
+        
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <span className="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded font-medium">
+              {format(matchDate, 'MMM.dd', { locale: fr })}
+            </span>
+            <span className="flex items-center gap-1">
+              <Clock className="h-4 w-4" />
+              {format(matchDate, 'HH:mm')}
+            </span>
           </div>
-        </div>
-
-        {/* Bet info */}
-        <div className="border-t bg-muted/20 px-4 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-1.5">
-                <TrendingUp className="h-4 w-4 text-primary" />
-                <span className="font-semibold text-primary">{pick.bet_type}</span>
-              </div>
-              <div className="rounded-lg bg-accent/20 px-3 py-1.5">
-                <span className="font-bold text-accent-foreground">@ {pick.odds.toFixed(2)}</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Badge className={confidenceColors[pick.confidence]} variant="outline">
-                {confidenceLabels[pick.confidence]}
-              </Badge>
-              <Badge className={statusColors[pick.status]}>
-                {statusLabels[pick.status]}
-              </Badge>
-            </div>
-          </div>
-
-          {/* Analysis */}
-          {pick.analysis && (
-            <div className="mt-4 flex gap-2 rounded-lg bg-muted/50 p-3">
-              <Info className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
-              <p className="text-sm text-muted-foreground">{pick.analysis}</p>
-            </div>
-          )}
-
-          {/* Favorite button */}
+          
           {showFavoriteButton && user && (
-            <div className="mt-4 flex justify-end">
-              <Button
-                variant={isFavorite ? 'default' : 'outline'}
-                size="sm"
-                onClick={handleToggleFavorite}
-                disabled={isPending}
-                className="gap-2"
-              >
-                <Star className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`} />
-                {isFavorite ? 'Dans vos favoris' : 'Ajouter aux favoris'}
-              </Button>
-            </div>
+            <button
+              onClick={handleToggleFavorite}
+              disabled={isPending}
+              className="transition-transform hover:scale-110 disabled:opacity-50"
+              aria-label={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+            >
+              <Star 
+                className={`h-6 w-6 transition-colors ${
+                  isFavorite 
+                    ? 'fill-amber-400 text-amber-400' 
+                    : 'text-amber-400 hover:fill-amber-400/50'
+                }`} 
+              />
+            </button>
           )}
         </div>
-      </CardContent>
+      </div>
+
+      {/* Teams */}
+      <div className="px-4 py-4">
+        <div className="flex items-center justify-between text-lg font-bold">
+          <span className="flex-1 text-foreground">{pick.home_team}</span>
+          <span className="px-4 text-muted-foreground font-normal">vs</span>
+          <span className="flex-1 text-right text-foreground">{pick.away_team}</span>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="flex items-center justify-between px-4 pb-4 gap-3">
+        {/* Odds */}
+        <div className="flex items-center gap-1.5 bg-amber-100 dark:bg-amber-500/20 px-3 py-2 rounded-lg">
+          <DollarSign className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+          <span className="font-bold text-foreground">{pick.odds.toFixed(2)}</span>
+        </div>
+
+        {/* Bet Type */}
+        <div className="flex-1 text-center px-3 py-2 border border-border rounded-lg">
+          <span className="font-medium text-foreground text-sm">{pick.bet_type}</span>
+        </div>
+
+        {/* Status */}
+        <div className={`px-4 py-2 rounded-lg ${statusConfig[pick.status].bg}`}>
+          <span className={`font-semibold text-sm ${statusConfig[pick.status].text}`}>
+            {statusConfig[pick.status].label}
+          </span>
+        </div>
+      </div>
+
+      {/* Analysis (collapsible) */}
+      {pick.analysis && (
+        <div className="px-4 pb-4">
+          <div className="bg-muted/50 rounded-lg p-3 text-sm text-muted-foreground">
+            {pick.analysis}
+          </div>
+        </div>
+      )}
     </Card>
   );
 };
