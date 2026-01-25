@@ -25,6 +25,12 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
     void: { label: 'Annulé', bg: 'bg-muted', text: 'text-muted-foreground' },
   };
 
+  const confidenceConfig = {
+    low: { label: 'Faible', bars: 1, color: 'bg-warning' },
+    medium: { label: 'Moyenne', bars: 2, color: 'bg-info' },
+    high: { label: 'Élevée', bars: 3, color: 'bg-success' },
+  };
+
   const sportConfig = {
     football: {
       gradient: 'from-football/10 via-transparent to-transparent',
@@ -41,7 +47,7 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
   };
 
   const sport = sportConfig[pick.sport];
-
+  const confidence = confidenceConfig[pick.confidence];
   const handleToggleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!user) return;
@@ -100,9 +106,9 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between px-4 pb-4 gap-3">
+      <div className="flex items-center justify-between px-4 pb-3 gap-3">
         {/* Odds */}
-        <div className={`flex items-center gap-1.5 bg-amber-500/20 px-3 py-2 rounded-lg`}>
+        <div className="flex items-center gap-1.5 bg-amber-500/20 px-3 py-2 rounded-lg">
           <DollarSign className="h-5 w-5 text-amber-500" />
           <span className="font-bold text-foreground">{pick.odds.toFixed(2)}</span>
         </div>
@@ -118,6 +124,29 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
             {statusConfig[pick.status].label}
           </span>
         </div>
+      </div>
+
+      {/* Confidence Indicator */}
+      <div className="flex items-center gap-2 px-4 pb-4">
+        <span className="text-xs text-muted-foreground font-medium">Confiance:</span>
+        <div className="flex items-center gap-1">
+          {[1, 2, 3].map((bar) => (
+            <div
+              key={bar}
+              className={`h-3 w-6 rounded-sm transition-all ${
+                bar <= confidence.bars 
+                  ? confidence.color 
+                  : 'bg-muted'
+              }`}
+            />
+          ))}
+        </div>
+        <span className={`text-xs font-semibold ${
+          pick.confidence === 'high' ? 'text-success' :
+          pick.confidence === 'medium' ? 'text-info' : 'text-warning'
+        }`}>
+          {confidence.label}
+        </span>
       </div>
 
       {/* Analysis (collapsible) */}
