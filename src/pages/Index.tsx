@@ -1,10 +1,11 @@
 import { Navbar } from '@/components/layout/Navbar';
+import { BottomNav } from '@/components/layout/BottomNav';
 import { PicksList } from '@/components/picks/PicksList';
 import { Trophy } from 'lucide-react';
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20">
       <Navbar />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
@@ -22,6 +23,7 @@ const Index = () => {
         </div>
         <PicksList sport="football" />
       </main>
+      <BottomNav />
     </div>
   );
 };
