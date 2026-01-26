@@ -1,4 +1,5 @@
 import { Navbar } from '@/components/layout/Navbar';
+import { BottomNav } from '@/components/layout/BottomNav';
 import { PickCard } from '@/components/picks/PickCard';
 import { useFavoritePicks } from '@/hooks/useFavorites';
 import { useAuth } from '@/contexts/AuthContext';
@@ -12,7 +13,7 @@ const Favoris = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background pb-20">
         <Navbar />
         <main className="container mx-auto px-4 py-8">
           <div className="space-y-4">
@@ -21,6 +22,7 @@ const Favoris = () => {
             ))}
           </div>
         </main>
+        <BottomNav />
       </div>
     );
   }
@@ -30,7 +32,7 @@ const Favoris = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20">
       <Navbar />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
@@ -75,6 +77,7 @@ const Favoris = () => {
           </div>
         )}
       </main>
+      <BottomNav />
     </div>
   );
 };

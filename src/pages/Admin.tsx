@@ -1,4 +1,5 @@
 import { Navbar } from '@/components/layout/Navbar';
+import { BottomNav } from '@/components/layout/BottomNav';
 import { PickForm } from '@/components/admin/PickForm';
 import { AdminPicksList } from '@/components/admin/AdminPicksList';
 import { useAuth } from '@/contexts/AuthContext';
@@ -11,13 +12,14 @@ const Admin = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background pb-20">
         <Navbar />
         <main className="container mx-auto px-4 py-8">
           <div className="flex items-center justify-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
           </div>
         </main>
+        <BottomNav />
       </div>
     );
   }
@@ -28,7 +30,7 @@ const Admin = () => {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background pb-20">
         <Navbar />
         <main className="container mx-auto px-4 py-8">
           <Card className="max-w-md mx-auto">
@@ -41,12 +43,13 @@ const Admin = () => {
             </CardContent>
           </Card>
         </main>
+        <BottomNav />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20">
       <Navbar />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
@@ -68,6 +71,7 @@ const Admin = () => {
           <AdminPicksList />
         </div>
       </main>
+      <BottomNav />
     </div>
   );
 };
