@@ -85,10 +85,12 @@ const Auth = () => {
       <main className="container mx-auto px-4 py-12">
         <div className="max-w-md mx-auto">
           <div className="text-center mb-8">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary mx-auto mb-4">
-              <span className="text-2xl font-bold text-primary-foreground">A</span>
-            </div>
-            <h1 className="text-2xl font-bold text-gradient">AKSpicks</h1>
+            <img 
+              src="/logo_focusbet.jpeg" 
+              alt="FocusBet FB Logo" 
+              className="h-20 w-20 rounded-2xl mx-auto mb-4 object-cover"
+            />
+            <h1 className="text-2xl font-bold text-gradient">FocusBet FB</h1>
             <p className="text-muted-foreground mt-2">
               Connectez-vous pour accéder à vos favoris
             </p>

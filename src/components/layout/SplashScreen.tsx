@@ -18,8 +18,10 @@ export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
     >
       <div className="flex flex-col items-center gap-6">
         {/* Logo animé */}
-        <motion.div
-          className="flex h-24 w-24 items-center justify-center rounded-2xl gradient-sports shadow-2xl"
+        <motion.img
+          src="/logo_focusbet.jpeg"
+          alt="FocusBet FB Logo"
+          className="h-28 w-28 rounded-2xl shadow-2xl object-cover"
           initial={{ scale: 0, rotate: -180 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{
@@ -28,16 +30,7 @@ export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
             damping: 20,
             delay: 0.2,
           }}
-        >
-          <motion.span
-            className="text-4xl font-bold text-primary-foreground"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
-            FB
-          </motion.span>
-        </motion.div>
+        />
 
         {/* Nom de l'app */}
         <motion.div
