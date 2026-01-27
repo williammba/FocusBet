@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +12,7 @@ import { Loader2, Mail, Lock, User } from 'lucide-react';
 import { toast } from 'sonner';
 
 const Auth = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { signIn, signUp, user, loading: authLoading } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
@@ -31,11 +33,11 @@ const Auth = () => {
     const { error } = await signIn(email, password);
     
     if (error) {
-      toast.error('Erreur de connexion', {
+      toast.error(t('auth.loginError'), {
         description: error.message,
       });
     } else {
-      toast.success('Connexion réussie !');
+      toast.success(t('auth.loginSuccess'));
       navigate('/');
     }
     
@@ -52,13 +54,13 @@ const Auth = () => {
     const confirmPassword = formData.get('confirmPassword') as string;
 
     if (password !== confirmPassword) {
-      toast.error('Les mots de passe ne correspondent pas');
+      toast.error(t('auth.passwordMismatch'));
       setIsLoading(false);
       return;
     }
 
     if (password.length < 6) {
-      toast.error('Le mot de passe doit contenir au moins 6 caractères');
+      toast.error(t('auth.passwordTooShort'));
       setIsLoading(false);
       return;
     }
@@ -66,12 +68,12 @@ const Auth = () => {
     const { error } = await signUp(email, password);
     
     if (error) {
-      toast.error('Erreur d\'inscription', {
+      toast.error(t('auth.registerError'), {
         description: error.message,
       });
     } else {
-      toast.success('Compte créé avec succès !', {
-        description: 'Vous pouvez maintenant vous connecter.',
+      toast.success(t('auth.registerSuccess'), {
+        description: t('auth.registerSuccessDesc'),
       });
       navigate('/');
     }
@@ -92,28 +94,28 @@ const Auth = () => {
             />
             <h1 className="text-2xl font-bold text-gradient">FocusBet FB</h1>
             <p className="text-muted-foreground mt-2">
-              Connectez-vous pour accéder à vos favoris
+              {t('auth.welcomeDesc')}
             </p>
           </div>
 
           <Card>
             <CardHeader>
-              <CardTitle>Bienvenue</CardTitle>
+              <CardTitle>{t('auth.welcome')}</CardTitle>
               <CardDescription>
-                Créez un compte ou connectez-vous pour continuer
+                {t('auth.createOrLogin')}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="login">
                 <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="login">Connexion</TabsTrigger>
-                  <TabsTrigger value="register">Inscription</TabsTrigger>
+                  <TabsTrigger value="login">{t('auth.login')}</TabsTrigger>
+                  <TabsTrigger value="register">{t('auth.register')}</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="login" className="mt-6">
                   <form onSubmit={handleSignIn} className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="login-email">Email</Label>
+                      <Label htmlFor="login-email">{t('auth.email')}</Label>
                       <div className="relative">
                         <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input
@@ -127,7 +129,7 @@ const Auth = () => {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="login-password">Mot de passe</Label>
+                      <Label htmlFor="login-password">{t('auth.password')}</Label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input
@@ -144,10 +146,10 @@ const Auth = () => {
                       {isLoading ? (
                         <>
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Connexion...
+                          {t('auth.loggingIn')}
                         </>
                       ) : (
-                        'Se connecter'
+                        t('auth.loginButton')
                       )}
                     </Button>
                   </form>
@@ -156,7 +158,7 @@ const Auth = () => {
                 <TabsContent value="register" className="mt-6">
                   <form onSubmit={handleSignUp} className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="register-email">Email</Label>
+                      <Label htmlFor="register-email">{t('auth.email')}</Label>
                       <div className="relative">
                         <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input
@@ -170,7 +172,7 @@ const Auth = () => {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="register-password">Mot de passe</Label>
+                      <Label htmlFor="register-password">{t('auth.password')}</Label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input
@@ -184,7 +186,7 @@ const Auth = () => {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="register-confirm">Confirmer le mot de passe</Label>
+                      <Label htmlFor="register-confirm">{t('auth.confirmPassword')}</Label>
                       <div className="relative">
                         <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                         <Input
@@ -201,12 +203,12 @@ const Auth = () => {
                       {isLoading ? (
                         <>
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Création...
+                          {t('auth.creating')}
                         </>
                       ) : (
                         <>
                           <User className="mr-2 h-4 w-4" />
-                          Créer un compte
+                          {t('auth.registerButton')}
                         </>
                       )}
                     </Button>

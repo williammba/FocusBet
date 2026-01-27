@@ -1,9 +1,12 @@
+import { useTranslation } from 'react-i18next';
 import { Navbar } from '@/components/layout/Navbar';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { PicksList } from '@/components/picks/PicksList';
 import { Dribbble } from 'lucide-react';
 
 const Basketball = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-background pb-20">
       <Navbar />
@@ -14,9 +17,9 @@ const Basketball = () => {
               <Dribbble className="h-6 w-6 text-accent-foreground" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold">Pronostics Basketball</h1>
+              <h1 className="text-3xl font-bold">{t('picks.basketballTitle')}</h1>
               <p className="text-muted-foreground">
-                Découvrez nos meilleurs pronostics pour les matchs de basketball
+                {t('picks.basketballDesc')}
               </p>
             </div>
           </div>

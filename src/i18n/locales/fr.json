@@ -1,0 +1,90 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Créer",
+    "search": "Rechercher"
+  },
+  "auth": {
+    "welcome": "Bienvenue",
+    "login": "Connexion",
+    "register": "Inscription",
+    "logout": "Déconnexion",
+    "email": "Email",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "loginButton": "Se connecter",
+    "registerButton": "Créer un compte",
+    "loginSuccess": "Connexion réussie !",
+    "registerSuccess": "Compte créé avec succès !",
+    "registerSuccessDesc": "Vous pouvez maintenant vous connecter.",
+    "loginError": "Erreur de connexion",
+    "registerError": "Erreur d'inscription",
+    "passwordMismatch": "Les mots de passe ne correspondent pas",
+    "passwordTooShort": "Le mot de passe doit contenir au moins 6 caractères",
+    "welcomeDesc": "Connectez-vous pour accéder à vos favoris",
+    "createOrLogin": "Créez un compte ou connectez-vous pour continuer",
+    "loggingIn": "Connexion...",
+    "creating": "Création..."
+  },
+  "nav": {
+    "football": "Football",
+    "basketball": "Basketball",
+    "favorites": "Favoris",
+    "admin": "Admin"
+  },
+  "picks": {
+    "title": "Pronostics",
+    "footballTitle": "Pronostics Football",
+    "basketballTitle": "Pronostics Basketball",
+    "footballDesc": "Découvrez nos meilleurs pronostics pour les matchs de football",
+    "basketballDesc": "Découvrez nos meilleurs pronostics pour les matchs de basketball",
+    "noPicksAvailable": "Aucun pronostic disponible",
+    "noPicksDesc": "Les pronostics seront bientôt disponibles.",
+    "noFootballPicks": "Les pronostics de football seront bientôt disponibles.",
+    "noBasketballPicks": "Les pronostics de basketball seront bientôt disponibles.",
+    "loadError": "Erreur de chargement",
+    "loadErrorDesc": "Impossible de charger les pronostics.",
+    "bet": "Pari",
+    "odds": "Cote",
+    "confidence": "Confiance",
+    "confidenceLow": "Faible",
+    "confidenceMedium": "Moyenne",
+    "confidenceHigh": "Élevée",
+    "analysis": "Analyse",
+    "addToFavorites": "Ajouter aux favoris",
+    "removeFromFavorites": "Retirer des favoris"
+  },
+  "favorites": {
+    "title": "Mes Favoris",
+    "description": "Retrouvez tous vos pronostics sauvegardés",
+    "noFavorites": "Aucun favori",
+    "noFavoritesDesc": "Vous n'avez pas encore de pronostics favoris. Explorez les pronostics et ajoutez-en à vos favoris !",
+    "explorePicks": "Explorer les pronostics"
+  },
+  "admin": {
+    "title": "Administration",
+    "description": "Gérez les pronostics de l'application",
+    "createPick": "Créer un pronostic",
+    "editPick": "Modifier le pronostic",
+    "picksList": "Gestion des pronostics",
+    "noPicksAdmin": "Aucun pronostic. Créez-en un avec le formulaire ci-dessus.",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce pronostic ?",
+    "sport": "Sport",
+    "match": "Match",
+    "date": "Date",
+    "status": "Statut",
+    "actions": "Actions",
+    "pending": "En attente",
+    "won": "Gagné",
+    "lost": "Perdu",
+    "void": "Annulé"
+  },
+  "splash": {
+    "loading": "Chargement"
+  }
+}
