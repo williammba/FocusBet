@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Navbar } from '@/components/layout/Navbar';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { PickCard } from '@/components/picks/PickCard';
@@ -8,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Star, AlertCircle } from 'lucide-react';
 
 const Favoris = () => {
+  const { t } = useTranslation();
   const { user, loading: authLoading } = useAuth();
   const { data: picks, isLoading, error } = useFavoritePicks();
 
@@ -36,14 +38,14 @@ const Favoris = () => {
       <Navbar />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/20">
-            <Star className="h-6 w-6 text-accent fill-accent" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold">Mes Favoris</h1>
+          <div className="flex items-center gap-3 mb-2">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/20">
+              <Star className="h-6 w-6 text-accent fill-accent" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold">{t('favorites.title')}</h1>
               <p className="text-muted-foreground">
-                Retrouvez tous vos pronostics sauvegardés
+                {t('favorites.description')}
               </p>
             </div>
           </div>
@@ -58,15 +60,15 @@ const Favoris = () => {
         ) : error ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <AlertCircle className="h-12 w-12 text-destructive mb-4" />
-            <h3 className="text-lg font-semibold">Erreur de chargement</h3>
-            <p className="text-muted-foreground">Impossible de charger vos favoris.</p>
+            <h3 className="text-lg font-semibold">{t('picks.loadError')}</h3>
+            <p className="text-muted-foreground">{t('picks.loadErrorDesc')}</p>
           </div>
         ) : !picks || picks.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <Star className="h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-semibold">Aucun favori</h3>
+            <h3 className="text-lg font-semibold">{t('favorites.noFavorites')}</h3>
             <p className="text-muted-foreground">
-              Vous n'avez pas encore ajouté de pronostic à vos favoris.
+              {t('favorites.noFavoritesDesc')}
             </p>
           </div>
         ) : (

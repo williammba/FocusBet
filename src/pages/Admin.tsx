@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Navbar } from '@/components/layout/Navbar';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { PickForm } from '@/components/admin/PickForm';
@@ -8,6 +9,7 @@ import { Shield, AlertTriangle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const Admin = () => {
+  const { t } = useTranslation();
   const { user, isAdmin, loading } = useAuth();
 
   if (loading) {
@@ -36,9 +38,9 @@ const Admin = () => {
           <Card className="max-w-md mx-auto">
             <CardContent className="flex flex-col items-center justify-center py-12 text-center">
               <AlertTriangle className="h-12 w-12 text-destructive mb-4" />
-              <h2 className="text-xl font-semibold mb-2">Accès refusé</h2>
+              <h2 className="text-xl font-semibold mb-2">{t('common.error')}</h2>
               <p className="text-muted-foreground">
-                Vous n'avez pas les permissions nécessaires pour accéder à cette page.
+                {t('common.error')}
               </p>
             </CardContent>
           </Card>
@@ -58,9 +60,9 @@ const Admin = () => {
               <Shield className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold">Administration</h1>
+              <h1 className="text-3xl font-bold">{t('admin.title')}</h1>
               <p className="text-muted-foreground">
-                Gérez les pronostics de l'application
+                {t('admin.description')}
               </p>
             </div>
           </div>

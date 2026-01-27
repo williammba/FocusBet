@@ -3,6 +3,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { LogOut } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { LanguageToggle } from './LanguageToggle';
 
 export const Navbar = () => {
   const { user, signOut, loading } = useAuth();
@@ -11,9 +12,10 @@ export const Navbar = () => {
     <nav className="sticky top-0 z-50 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-center relative">
-          {/* Theme toggle - positionné à gauche */}
-          <div className="absolute left-0">
+          {/* Theme & Language toggle - positionné à gauche */}
+          <div className="absolute left-0 flex items-center gap-1">
             <ThemeToggle />
+            <LanguageToggle />
           </div>
 
           {/* Logo centré */}

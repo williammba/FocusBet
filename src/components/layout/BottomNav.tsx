@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Dribbble, Star, Shield } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -20,6 +21,7 @@ const FootballIcon = () => (
 );
 
 export const BottomNav = () => {
+  const { t } = useTranslation();
   const { user, isAdmin } = useAuth();
   const location = useLocation();
 
@@ -27,9 +29,9 @@ export const BottomNav = () => {
   if (!user) return null;
 
   const navItems = [
-    { to: '/', label: 'Football', icon: FootballIcon },
-    { to: '/basketball', label: 'Basketball', icon: Dribbble },
-    { to: '/favoris', label: 'Favoris', icon: Star },
+    { to: '/', labelKey: 'nav.football', icon: FootballIcon },
+    { to: '/basketball', labelKey: 'nav.basketball', icon: Dribbble },
+    { to: '/favoris', labelKey: 'nav.favorites', icon: Star },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -37,7 +39,7 @@ export const BottomNav = () => {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 safe-area-pb">
       <div className="flex items-center justify-around h-16">
-        {navItems.map(({ to, label, icon: Icon }) => (
+        {navItems.map(({ to, labelKey, icon: Icon }) => (
           <Link
             key={to}
             to={to}
@@ -48,7 +50,7 @@ export const BottomNav = () => {
             }`}
           >
             <Icon />
-            <span className="text-xs font-medium">{label}</span>
+            <span className="text-xs font-medium">{t(labelKey)}</span>
           </Link>
         ))}
         {isAdmin && (
@@ -61,7 +63,7 @@ export const BottomNav = () => {
             }`}
           >
             <Shield className="h-5 w-5" />
-            <span className="text-xs font-medium">Admin</span>
+            <span className="text-xs font-medium">{t('nav.admin')}</span>
           </Link>
         )}
       </div>

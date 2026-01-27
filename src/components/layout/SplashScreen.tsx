@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface SplashScreenProps {
   onComplete: () => void;
 }
 
 export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
+  const { t } = useTranslation();
+
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center bg-background"
@@ -46,7 +49,7 @@ export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9 }}
           >
-            Vos pronostics sportifs
+            {t('splash.loading')}
           </motion.p>
         </motion.div>
 

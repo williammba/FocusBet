@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { usePicks } from '@/hooks/usePicks';
 import { PickCard } from './PickCard';
 import { SportType } from '@/types/database';
@@ -9,6 +10,7 @@ interface PicksListProps {
 }
 
 export const PicksList = ({ sport }: PicksListProps) => {
+  const { t } = useTranslation();
   const { data: picks, isLoading, error } = usePicks(sport);
 
   if (isLoading) {
@@ -25,8 +27,8 @@ export const PicksList = ({ sport }: PicksListProps) => {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
         <AlertCircle className="h-12 w-12 text-destructive mb-4" />
-        <h3 className="text-lg font-semibold">Erreur de chargement</h3>
-        <p className="text-muted-foreground">Impossible de charger les pronostics.</p>
+        <h3 className="text-lg font-semibold">{t('picks.loadError')}</h3>
+        <p className="text-muted-foreground">{t('picks.loadErrorDesc')}</p>
       </div>
     );
   }
@@ -35,9 +37,9 @@ export const PicksList = ({ sport }: PicksListProps) => {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
         <Calendar className="h-12 w-12 text-muted-foreground mb-4" />
-        <h3 className="text-lg font-semibold">Aucun pronostic disponible</h3>
+        <h3 className="text-lg font-semibold">{t('picks.noPicksAvailable')}</h3>
         <p className="text-muted-foreground">
-          Les pronostics {sport === 'football' ? 'de football' : 'de basketball'} seront bientôt disponibles.
+          {sport === 'football' ? t('picks.noFootballPicks') : t('picks.noBasketballPicks')}
         </p>
       </div>
     );

@@ -1,0 +1,90 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search"
+  },
+  "auth": {
+    "welcome": "Welcome",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "loginButton": "Sign in",
+    "registerButton": "Create account",
+    "loginSuccess": "Login successful!",
+    "registerSuccess": "Account created successfully!",
+    "registerSuccessDesc": "You can now sign in.",
+    "loginError": "Login error",
+    "registerError": "Registration error",
+    "passwordMismatch": "Passwords do not match",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "welcomeDesc": "Sign in to access your favorites",
+    "createOrLogin": "Create an account or sign in to continue",
+    "loggingIn": "Signing in...",
+    "creating": "Creating..."
+  },
+  "nav": {
+    "football": "Football",
+    "basketball": "Basketball",
+    "favorites": "Favorites",
+    "admin": "Admin"
+  },
+  "picks": {
+    "title": "Picks",
+    "footballTitle": "Football Picks",
+    "basketballTitle": "Basketball Picks",
+    "footballDesc": "Discover our best picks for football matches",
+    "basketballDesc": "Discover our best picks for basketball matches",
+    "noPicksAvailable": "No picks available",
+    "noPicksDesc": "Picks will be available soon.",
+    "noFootballPicks": "Football picks will be available soon.",
+    "noBasketballPicks": "Basketball picks will be available soon.",
+    "loadError": "Loading error",
+    "loadErrorDesc": "Unable to load picks.",
+    "bet": "Bet",
+    "odds": "Odds",
+    "confidence": "Confidence",
+    "confidenceLow": "Low",
+    "confidenceMedium": "Medium",
+    "confidenceHigh": "High",
+    "analysis": "Analysis",
+    "addToFavorites": "Add to favorites",
+    "removeFromFavorites": "Remove from favorites"
+  },
+  "favorites": {
+    "title": "My Favorites",
+    "description": "Find all your saved picks",
+    "noFavorites": "No favorites",
+    "noFavoritesDesc": "You don't have any favorite picks yet. Explore picks and add some to your favorites!",
+    "explorePicks": "Explore picks"
+  },
+  "admin": {
+    "title": "Administration",
+    "description": "Manage application picks",
+    "createPick": "Create a pick",
+    "editPick": "Edit pick",
+    "picksList": "Picks management",
+    "noPicksAdmin": "No picks. Create one using the form above.",
+    "deleteConfirm": "Are you sure you want to delete this pick?",
+    "sport": "Sport",
+    "match": "Match",
+    "date": "Date",
+    "status": "Status",
+    "actions": "Actions",
+    "pending": "Pending",
+    "won": "Won",
+    "lost": "Lost",
+    "void": "Void"
+  },
+  "splash": {
+    "loading": "Loading"
+  }
+}

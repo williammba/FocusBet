@@ -1,10 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/card';
 import { Pick } from '@/types/database';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFavorites, useToggleFavorite } from '@/hooks/useFavorites';
 import { Star, Clock, Trophy, DollarSign } from 'lucide-react';
 import { format } from 'date-fns';
-import { fr } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 
 interface PickCardProps {
   pick: Pick;
@@ -12,23 +13,25 @@ interface PickCardProps {
 }
 
 export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => {
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const { data: favorites = [] } = useFavorites();
   const { mutate: toggleFavorite, isPending } = useToggleFavorite();
 
   const isFavorite = favorites.includes(pick.id);
+  const dateLocale = i18n.language === 'fr' ? fr : enUS;
 
   const statusConfig = {
-    pending: { label: 'En attente', bg: 'bg-amber-400', text: 'text-amber-950' },
-    won: { label: 'Gagné ✓', bg: 'bg-success', text: 'text-success-foreground' },
-    lost: { label: 'Perdu ✗', bg: 'bg-destructive', text: 'text-destructive-foreground' },
-    void: { label: 'Annulé', bg: 'bg-muted', text: 'text-muted-foreground' },
+    pending: { labelKey: 'admin.pending', bg: 'bg-amber-400', text: 'text-amber-950' },
+    won: { labelKey: 'admin.won', bg: 'bg-success', text: 'text-success-foreground', suffix: ' ✓' },
+    lost: { labelKey: 'admin.lost', bg: 'bg-destructive', text: 'text-destructive-foreground', suffix: ' ✗' },
+    void: { labelKey: 'admin.void', bg: 'bg-muted', text: 'text-muted-foreground' },
   };
 
   const confidenceConfig = {
-    low: { label: 'Faible', bars: 1, color: 'bg-warning' },
-    medium: { label: 'Moyenne', bars: 2, color: 'bg-info' },
-    high: { label: 'Élevée', bars: 3, color: 'bg-success' },
+    low: { labelKey: 'picks.confidenceLow', bars: 1, color: 'bg-warning' },
+    medium: { labelKey: 'picks.confidenceMedium', bars: 2, color: 'bg-info' },
+    high: { labelKey: 'picks.confidenceHigh', bars: 3, color: 'bg-success' },
   };
 
   const sportConfig = {
@@ -48,6 +51,8 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
 
   const sport = sportConfig[pick.sport];
   const confidence = confidenceConfig[pick.confidence];
+  const status = statusConfig[pick.status];
+  
   const handleToggleFavorite = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!user) return;
@@ -69,7 +74,7 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
             <span className="bg-destructive text-destructive-foreground text-xs px-1.5 py-0.5 rounded font-medium">
-              {format(matchDate, 'MMM.dd', { locale: fr })}
+              {format(matchDate, 'MMM.dd', { locale: dateLocale })}
             </span>
             <span className="flex items-center gap-1">
               <Clock className="h-4 w-4" />
@@ -82,7 +87,7 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
               onClick={handleToggleFavorite}
               disabled={isPending}
               className="transition-transform hover:scale-110 disabled:opacity-50"
-              aria-label={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+              aria-label={isFavorite ? t('picks.removeFromFavorites') : t('picks.addToFavorites')}
             >
               <Star 
                 className={`h-6 w-6 transition-colors ${
@@ -119,16 +124,16 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
         </div>
 
         {/* Status */}
-        <div className={`px-4 py-2 rounded-lg ${statusConfig[pick.status].bg}`}>
-          <span className={`font-semibold text-sm ${statusConfig[pick.status].text}`}>
-            {statusConfig[pick.status].label}
+        <div className={`px-4 py-2 rounded-lg ${status.bg}`}>
+          <span className={`font-semibold text-sm ${status.text}`}>
+            {t(status.labelKey)}{'suffix' in status ? status.suffix : ''}
           </span>
         </div>
       </div>
 
       {/* Confidence Indicator */}
       <div className="flex items-center gap-2 px-4 pb-4">
-        <span className="text-xs text-muted-foreground font-medium">Confiance:</span>
+        <span className="text-xs text-muted-foreground font-medium">{t('picks.confidence')}:</span>
         <div className="flex items-center gap-1">
           {[1, 2, 3].map((bar) => (
             <div
@@ -145,7 +150,7 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
           pick.confidence === 'high' ? 'text-success' :
           pick.confidence === 'medium' ? 'text-info' : 'text-warning'
         }`}>
-          {confidence.label}
+          {t(confidence.labelKey)}
         </span>
       </div>
 
