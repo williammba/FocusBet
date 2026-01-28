@@ -9,9 +9,9 @@ export const Navbar = () => {
   const { user, signOut, loading } = useAuth();
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
+    <nav className="sticky top-0 z-50 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 safe-area-pt">
       <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-center relative">
+        <div className="flex h-14 items-center justify-center relative">
           {/* Theme & Language toggle - positionné à gauche */}
           <div className="absolute left-0 flex items-center gap-1">
             <ThemeToggle />
