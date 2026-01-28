@@ -92,7 +92,7 @@ const Auth = () => {
               alt="FocusBet FB Logo" 
               className="h-20 w-20 rounded-2xl mx-auto mb-4 object-cover"
             />
-            <h1 className="text-2xl font-bold text-gradient">FocusBet FB</h1>
+            <h1 className="text-2xl font-bold text-[hsl(200,95%,45%)]">FocusBet FB</h1>
             <p className="text-muted-foreground mt-2">
               {t('auth.welcomeDesc')}
             </p>
