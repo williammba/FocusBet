@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { LogOut } from 'lucide-react';
@@ -7,6 +7,8 @@ import { LanguageToggle } from './LanguageToggle';
 
 export const Navbar = () => {
   const { user, signOut, loading } = useAuth();
+  const location = useLocation();
+  const isAuthPage = location.pathname === '/auth';
 
   return (
     <nav className="sticky top-0 z-50 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 safe-area-pt">
@@ -18,15 +20,17 @@ export const Navbar = () => {
             <LanguageToggle />
           </div>
 
-          {/* Logo centré */}
-          <Link to="/" className="flex items-center gap-2">
-            <img 
-              src="/logo_focusbet.jpeg" 
-              alt="FocusBet FB Logo" 
-              className="h-10 w-10 rounded-xl object-cover"
-            />
-            <span className="text-xl font-bold text-gradient">FocusBet FB</span>
-          </Link>
+          {/* Logo centré - masqué sur la page auth */}
+          {!isAuthPage && (
+            <Link to="/" className="flex items-center gap-2">
+              <img 
+                src="/logo_focusbet.jpeg" 
+                alt="FocusBet FB Logo" 
+                className="h-10 w-10 rounded-xl object-cover"
+              />
+              <span className="text-xl font-bold text-gradient">FocusBet FB</span>
+            </Link>
+          )}
 
           {/* User info & logout (only when logged in) - positionné à droite */}
           {user && !loading && (
