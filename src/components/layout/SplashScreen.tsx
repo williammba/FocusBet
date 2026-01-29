@@ -42,7 +42,7 @@ export const SplashScreen = ({ onComplete }: SplashScreenProps) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.5 }}
         >
-          <h1 className="text-3xl font-bold text-gradient">FocusBet FB</h1>
+          <h1 className="text-3xl font-bold text-[hsl(200,95%,45%)]">FocusBet FB</h1>
           <motion.p
             className="mt-2 text-muted-foreground"
             initial={{ opacity: 0 }}
