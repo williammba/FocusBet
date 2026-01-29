@@ -28,7 +28,7 @@ export const Navbar = () => {
                 alt="FocusBet FB Logo" 
                 className="h-10 w-10 rounded-xl object-cover"
               />
-              <span className="text-xl font-bold text-gradient">FocusBet FB</span>
+              <span className="text-xl font-bold text-[hsl(200,95%,45%)]">FocusBet FB</span>
             </Link>
           )}
 
