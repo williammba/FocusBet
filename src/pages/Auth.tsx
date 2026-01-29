@@ -11,6 +11,19 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Loader2, Mail, Lock, User } from 'lucide-react';
 import { toast } from 'sonner';
 
+// Sanitize auth error messages to prevent information leakage
+const getSafeErrorMessage = (errorMessage: string): string => {
+  const safeErrors: Record<string, string> = {
+    'Invalid login credentials': 'Invalid email or password',
+    'Email not confirmed': 'Please check your email to confirm your account',
+    'Password should be at least 6 characters': 'Password must be at least 6 characters',
+    'User already registered': 'An account with this email already exists',
+    'Invalid email': 'Please enter a valid email address',
+  };
+  
+  return safeErrors[errorMessage] || 'Authentication failed. Please try again.';
+};
+
 const Auth = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -34,7 +47,7 @@ const Auth = () => {
     
     if (error) {
       toast.error(t('auth.loginError'), {
-        description: error.message,
+        description: getSafeErrorMessage(error.message),
       });
     } else {
       toast.success(t('auth.loginSuccess'));
@@ -69,7 +82,7 @@ const Auth = () => {
     
     if (error) {
       toast.error(t('auth.registerError'), {
-        description: error.message,
+        description: getSafeErrorMessage(error.message),
       });
     } else {
       toast.success(t('auth.registerSuccess'), {
