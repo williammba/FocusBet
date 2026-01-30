@@ -29,7 +29,9 @@
     "welcomeDesc": "Connectez-vous pour accéder à vos favoris",
     "createOrLogin": "Créez un compte ou connectez-vous pour continuer",
     "loggingIn": "Connexion...",
-    "creating": "Création..."
+    "creating": "Création...",
+    "continueWithGoogle": "Continuer avec Google",
+    "orContinueWith": "ou continuer avec email"
   },
   "nav": {
     "football": "Football",
