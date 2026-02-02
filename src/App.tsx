@@ -8,10 +8,11 @@ import { AnimatePresence } from "framer-motion";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { SecurityGate } from "@/components/security/SecurityGate";
 import { SplashScreen } from "@/components/layout/SplashScreen";
 import Index from "./pages/Index";
 import Basketball from "./pages/Basketball";
-import Favoris from "./pages/Favoris";
+import Coupons from "./pages/Coupons";
 import Admin from "./pages/Admin";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
@@ -26,6 +27,7 @@ const App = () => {
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <TooltipProvider>
           <AuthProvider>
+          <SecurityGate>
           <Toaster />
           <Sonner />
           <AnimatePresence mode="wait">
@@ -54,10 +56,10 @@ const App = () => {
                   }
                 />
                 <Route
-                  path="/favoris"
+                  path="/coupons"
                   element={
                     <ProtectedRoute>
-                      <Favoris />
+                      <Coupons />
                     </ProtectedRoute>
                   }
                 />
@@ -74,6 +76,7 @@ const App = () => {
               </Routes>
             </BrowserRouter>
           )}
+          </SecurityGate>
           </AuthProvider>
         </TooltipProvider>
       </ThemeProvider>

@@ -3,10 +3,13 @@ import { Navbar } from '@/components/layout/Navbar';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { PickForm } from '@/components/admin/PickForm';
 import { AdminPicksList } from '@/components/admin/AdminPicksList';
+import { CouponForm } from '@/components/admin/CouponForm';
+import { AdminCouponsList } from '@/components/admin/AdminCouponsList';
 import { useAuth } from '@/contexts/AuthContext';
 import { Navigate } from 'react-router-dom';
 import { Shield, AlertTriangle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const Admin = () => {
   const { t } = useTranslation();
@@ -68,10 +71,22 @@ const Admin = () => {
           </div>
         </div>
 
-        <div className="space-y-8">
-          <PickForm />
-          <AdminPicksList />
-        </div>
+        <Tabs defaultValue="picks" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="picks">Pronostics</TabsTrigger>
+            <TabsTrigger value="coupons">Coupons</TabsTrigger>
+          </TabsList>
+          
+          <TabsContent value="picks" className="space-y-8">
+            <PickForm />
+            <AdminPicksList />
+          </TabsContent>
+          
+          <TabsContent value="coupons" className="space-y-8">
+            <CouponForm />
+            <AdminCouponsList />
+          </TabsContent>
+        </Tabs>
       </main>
       <BottomNav />
     </div>

@@ -36,7 +36,7 @@
   "nav": {
     "football": "Football",
     "basketball": "Basketball",
-    "favorites": "Favorites",
+    "coupons": "Coupons",
     "admin": "Admin"
   },
   "picks": {
@@ -61,16 +61,22 @@
     "addToFavorites": "Add to favorites",
     "removeFromFavorites": "Remove from favorites"
   },
-  "favorites": {
-    "title": "My Favorites",
-    "description": "Find all your saved picks",
-    "noFavorites": "No favorites",
-    "noFavoritesDesc": "You don't have any favorite picks yet. Explore picks and add some to your favorites!",
-    "explorePicks": "Explore picks"
+  "coupons": {
+    "title": "Coupons",
+    "description": "Find all combined betting coupons",
+    "noCoupons": "No coupons available",
+    "noCouponsDesc": "Coupons will be available soon.",
+    "noPicks": "No picks in this coupon",
+    "totalOdds": "Total odds",
+    "progress": "Progress",
+    "active": "Active",
+    "won": "Won",
+    "lost": "Lost",
+    "void": "Void"
   },
   "admin": {
     "title": "Administration",
-    "description": "Manage application picks",
+    "description": "Manage application picks and coupons",
     "createPick": "Create a pick",
     "editPick": "Edit pick",
     "picksList": "Picks management",
@@ -85,6 +91,12 @@
     "won": "Won",
     "lost": "Lost",
     "void": "Void"
+  },
+  "security": {
+    "checking": "Security check...",
+    "threatDetected": "Unsecure environment",
+    "threatDescription": "We have detected a potentially compromised environment. For your security, access to the application is blocked.",
+    "retry": "Retry"
   },
   "splash": {
     "loading": "Loading"

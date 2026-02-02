@@ -36,7 +36,7 @@
   "nav": {
     "football": "Football",
     "basketball": "Basketball",
-    "favorites": "Favoris",
+    "coupons": "Coupons",
     "admin": "Admin"
   },
   "picks": {
@@ -61,16 +61,22 @@
     "addToFavorites": "Ajouter aux favoris",
     "removeFromFavorites": "Retirer des favoris"
   },
-  "favorites": {
-    "title": "Mes Favoris",
-    "description": "Retrouvez tous vos pronostics sauvegardés",
-    "noFavorites": "Aucun favori",
-    "noFavoritesDesc": "Vous n'avez pas encore de pronostics favoris. Explorez les pronostics et ajoutez-en à vos favoris !",
-    "explorePicks": "Explorer les pronostics"
+  "coupons": {
+    "title": "Coupons",
+    "description": "Retrouvez tous les coupons de paris combinés",
+    "noCoupons": "Aucun coupon disponible",
+    "noCouponsDesc": "Les coupons seront bientôt disponibles.",
+    "noPicks": "Aucun match dans ce coupon",
+    "totalOdds": "Cote totale",
+    "progress": "Progression",
+    "active": "Actif",
+    "won": "Gagné",
+    "lost": "Perdu",
+    "void": "Annulé"
   },
   "admin": {
     "title": "Administration",
-    "description": "Gérez les pronostics de l'application",
+    "description": "Gérez les pronostics et coupons de l'application",
     "createPick": "Créer un pronostic",
     "editPick": "Modifier le pronostic",
     "picksList": "Gestion des pronostics",
@@ -85,6 +91,12 @@
     "won": "Gagné",
     "lost": "Perdu",
     "void": "Annulé"
+  },
+  "security": {
+    "checking": "Vérification de sécurité...",
+    "threatDetected": "Environnement non sécurisé",
+    "threatDescription": "Nous avons détecté un environnement potentiellement compromis. Pour votre sécurité, l'accès à l'application est bloqué.",
+    "retry": "Réessayer"
   },
   "splash": {
     "loading": "Chargement"

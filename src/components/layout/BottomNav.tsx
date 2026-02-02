@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Dribbble, Star, Shield } from 'lucide-react';
+import { Dribbble, Ticket, Shield } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
 // Custom football icon
@@ -31,7 +31,7 @@ export const BottomNav = () => {
   const navItems = [
     { to: '/', labelKey: 'nav.football', icon: FootballIcon },
     { to: '/basketball', labelKey: 'nav.basketball', icon: Dribbble },
-    { to: '/favoris', labelKey: 'nav.favorites', icon: Star },
+    { to: '/coupons', labelKey: 'nav.coupons', icon: Ticket },
   ];
 
   const isActive = (path: string) => location.pathname === path;

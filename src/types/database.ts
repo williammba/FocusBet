@@ -1,6 +1,7 @@
 export type SportType = 'football' | 'basketball';
 export type ConfidenceLevel = 'low' | 'medium' | 'high';
 export type PickStatus = 'pending' | 'won' | 'lost' | 'void';
+export type CouponStatus = 'active' | 'won' | 'lost' | 'void';
 export type AppRole = 'admin' | 'user';
 
 export interface Pick {
@@ -17,6 +18,27 @@ export interface Pick {
   status: PickStatus;
   created_at: string;
   updated_at: string;
+}
+
+export interface Coupon {
+  id: string;
+  name: string;
+  description: string | null;
+  total_odds: number;
+  status: CouponStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CouponPick {
+  id: string;
+  coupon_id: string;
+  pick_id: string;
+  created_at: string;
+}
+
+export interface CouponWithPicks extends Coupon {
+  picks: Pick[];
 }
 
 export interface Favorite {
