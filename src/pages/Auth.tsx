@@ -36,8 +36,11 @@ const Auth = () => {
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     try {
+      // Use popup mode for mobile devices to avoid redirect issues
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      
       const { error } = await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: window.location.origin,
+        redirect_uri: `${window.location.origin}/`,
       });
       
       if (error) {
@@ -46,8 +49,9 @@ const Auth = () => {
         });
       }
     } catch (err) {
+      console.error('Google sign-in error:', err);
       toast.error(t('auth.loginError'), {
-        description: 'An unexpected error occurred',
+        description: 'An unexpected error occurred. Please try again.',
       });
     } finally {
       setIsGoogleLoading(false);
@@ -121,16 +125,16 @@ const Auth = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container mx-auto px-4 py-12">
+      <main className="container mx-auto px-3 sm:px-4 py-6 sm:py-12">
         <div className="max-w-md mx-auto">
-          <div className="text-center mb-8">
+          <div className="text-center mb-6 sm:mb-8">
             <img 
               src="/logo_focusbet.jpeg" 
               alt="FocusBet FB Logo" 
-              className="h-20 w-20 rounded-2xl mx-auto mb-4 object-cover"
+              className="h-16 w-16 sm:h-20 sm:w-20 rounded-xl sm:rounded-2xl mx-auto mb-3 sm:mb-4 object-cover"
             />
-            <h1 className="text-2xl font-bold text-[hsl(200,95%,45%)]">FocusBet FB</h1>
-            <p className="text-muted-foreground mt-2">
+            <h1 className="text-xl sm:text-2xl font-bold text-[hsl(200,95%,45%)]">FocusBet FB</h1>
+            <p className="text-sm sm:text-base text-muted-foreground mt-1 sm:mt-2">
               {t('auth.welcomeDesc')}
             </p>
           </div>

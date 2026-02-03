@@ -62,22 +62,22 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
   const matchDate = new Date(pick.match_date);
 
   return (
-    <Card className={`group overflow-hidden bg-gradient-to-br ${sport.gradient} bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${sport.border}`}>
+    <Card className={`group overflow-hidden bg-gradient-to-br ${sport.gradient} bg-card rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${sport.border}`}>
       {/* Header */}
-      <div className="flex items-center justify-between px-4 pt-4 pb-2">
-        <div className="flex items-center gap-2">
-          <span className="text-xl">{sport.icon}</span>
-          <Trophy className="h-5 w-5 text-amber-500" />
-          <span className={`font-semibold ${sport.accent}`}>{pick.league}</span>
+      <div className="flex items-center justify-between px-3 sm:px-4 pt-3 sm:pt-4 pb-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <span className="text-lg sm:text-xl shrink-0">{sport.icon}</span>
+          <Trophy className="h-4 w-4 sm:h-5 sm:w-5 text-amber-500 shrink-0" />
+          <span className={`font-semibold text-sm sm:text-base truncate ${sport.accent}`}>{pick.league}</span>
         </div>
         
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-            <span className="bg-destructive text-destructive-foreground text-xs px-1.5 py-0.5 rounded font-medium">
-              {format(matchDate, 'MMM.dd', { locale: dateLocale })}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm text-muted-foreground">
+            <span className="bg-destructive text-destructive-foreground text-[10px] sm:text-xs px-1 sm:px-1.5 py-0.5 rounded font-medium">
+              {format(matchDate, 'dd/MM', { locale: dateLocale })}
             </span>
-            <span className="flex items-center gap-1">
-              <Clock className="h-4 w-4" />
+            <span className="flex items-center gap-0.5 sm:gap-1">
+              <Clock className="h-3 w-3 sm:h-4 sm:w-4" />
               {format(matchDate, 'HH:mm')}
             </span>
           </div>
@@ -90,7 +90,7 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
               aria-label={isFavorite ? t('picks.removeFromFavorites') : t('picks.addToFavorites')}
             >
               <Star 
-                className={`h-6 w-6 transition-colors ${
+                className={`h-5 w-5 sm:h-6 sm:w-6 transition-colors ${
                   isFavorite 
                     ? 'fill-amber-400 text-amber-400' 
                     : 'text-amber-400 hover:fill-amber-400/50'
@@ -102,43 +102,43 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
       </div>
 
       {/* Teams */}
-      <div className="px-4 py-4">
-        <div className="flex items-center justify-between text-lg font-bold">
-          <span className="flex-1 text-foreground">{pick.home_team}</span>
-          <span className="px-4 text-muted-foreground font-normal">vs</span>
-          <span className="flex-1 text-right text-foreground">{pick.away_team}</span>
+      <div className="px-3 sm:px-4 py-3 sm:py-4">
+        <div className="flex items-center justify-between text-sm sm:text-lg font-bold gap-1">
+          <span className="flex-1 text-foreground truncate">{pick.home_team}</span>
+          <span className="px-2 sm:px-4 text-muted-foreground font-normal text-xs sm:text-base shrink-0">vs</span>
+          <span className="flex-1 text-right text-foreground truncate">{pick.away_team}</span>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="flex items-center justify-between px-4 pb-3 gap-3">
+      <div className="flex items-center justify-between px-3 sm:px-4 pb-3 gap-2 sm:gap-3">
         {/* Odds */}
-        <div className="flex items-center gap-1.5 bg-amber-500/20 px-3 py-2 rounded-lg">
-          <DollarSign className="h-5 w-5 text-amber-500" />
-          <span className="font-bold text-foreground">{pick.odds.toFixed(2)}</span>
+        <div className="flex items-center gap-1 sm:gap-1.5 bg-amber-500/20 px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg shrink-0">
+          <DollarSign className="h-4 w-4 sm:h-5 sm:w-5 text-amber-500" />
+          <span className="font-bold text-sm sm:text-base text-foreground">{pick.odds.toFixed(2)}</span>
         </div>
 
         {/* Bet Type */}
-        <div className="flex-1 text-center px-3 py-2 border border-border rounded-lg">
-          <span className="font-medium text-foreground text-sm">{pick.bet_type}</span>
+        <div className="flex-1 text-center px-2 sm:px-3 py-1.5 sm:py-2 border border-border rounded-lg min-w-0">
+          <span className="font-medium text-foreground text-xs sm:text-sm truncate block">{pick.bet_type}</span>
         </div>
 
         {/* Status */}
-        <div className={`px-4 py-2 rounded-lg ${status.bg}`}>
-          <span className={`font-semibold text-sm ${status.text}`}>
+        <div className={`px-2 sm:px-4 py-1.5 sm:py-2 rounded-lg shrink-0 ${status.bg}`}>
+          <span className={`font-semibold text-xs sm:text-sm ${status.text}`}>
             {t(status.labelKey)}{'suffix' in status ? status.suffix : ''}
           </span>
         </div>
       </div>
 
       {/* Confidence Indicator */}
-      <div className="flex items-center gap-2 px-4 pb-4">
-        <span className="text-xs text-muted-foreground font-medium">{t('picks.confidence')}:</span>
-        <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 pb-3 sm:pb-4">
+        <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">{t('picks.confidence')}:</span>
+        <div className="flex items-center gap-0.5 sm:gap-1">
           {[1, 2, 3].map((bar) => (
             <div
               key={bar}
-              className={`h-3 w-6 rounded-sm transition-all ${
+              className={`h-2.5 sm:h-3 w-4 sm:w-6 rounded-sm transition-all ${
                 bar <= confidence.bars 
                   ? confidence.color 
                   : 'bg-muted'
@@ -146,7 +146,7 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
             />
           ))}
         </div>
-        <span className={`text-xs font-semibold ${
+        <span className={`text-[10px] sm:text-xs font-semibold ${
           pick.confidence === 'high' ? 'text-success' :
           pick.confidence === 'medium' ? 'text-info' : 'text-warning'
         }`}>
@@ -156,8 +156,8 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
 
       {/* Analysis (collapsible) */}
       {pick.analysis && (
-        <div className="px-4 pb-4">
-          <div className="bg-muted/50 rounded-lg p-3 text-sm text-muted-foreground">
+        <div className="px-3 sm:px-4 pb-3 sm:pb-4">
+          <div className="bg-muted/50 rounded-lg p-2 sm:p-3 text-xs sm:text-sm text-muted-foreground">
             {pick.analysis}
           </div>
         </div>
