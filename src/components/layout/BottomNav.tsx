@@ -1,12 +1,12 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Shield } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
 // Import realistic icons
 import footballIcon from '@/assets/icons/football.jpg';
 import basketballIcon from '@/assets/icons/basketball.jpg';
 import ticketIcon from '@/assets/icons/ticket.jpg';
+import adminIcon from '@/assets/icons/admin.jpg';
 
 interface NavIconProps {
   src: string;
@@ -32,11 +32,16 @@ export const BottomNav = () => {
   // Don't show if not logged in
   if (!user) return null;
 
-  const navItems = [
+  const baseNavItems = [
     { to: '/', labelKey: 'nav.football', icon: footballIcon, alt: 'Football' },
     { to: '/basketball', labelKey: 'nav.basketball', icon: basketballIcon, alt: 'Basketball' },
     { to: '/coupons', labelKey: 'nav.coupons', icon: ticketIcon, alt: 'Coupons' },
   ];
+
+  // Add admin item if user is admin
+  const navItems = isAdmin 
+    ? [...baseNavItems, { to: '/admin', labelKey: 'nav.admin', icon: adminIcon, alt: 'Admin' }]
+    : baseNavItems;
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -57,19 +62,6 @@ export const BottomNav = () => {
             <span className="text-xs font-medium">{t(labelKey)}</span>
           </Link>
         ))}
-        {isAdmin && (
-          <Link
-            to="/admin"
-            className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition-colors ${
-              isActive('/admin')
-                ? 'text-primary'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <Shield className="h-5 w-5" />
-            <span className="text-xs font-medium">{t('nav.admin')}</span>
-          </Link>
-        )}
       </div>
     </nav>
   );
