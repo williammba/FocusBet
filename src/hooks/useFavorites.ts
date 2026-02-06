@@ -49,7 +49,7 @@ export const useFavoritePicks = () => {
         .order('match_date', { ascending: true });
 
       if (picksError) throw picksError;
-      return picks as Pick[];
+      return picks as unknown as Pick[];
     },
     enabled: !!user
   });
