@@ -6,10 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Slider } from '@/components/ui/slider';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCreatePick, useUpdatePick } from '@/hooks/usePicks';
-import { Pick, SportType, ConfidenceLevel, PickStatus } from '@/types/database';
+import { Pick } from '@/types/database';
 import { Loader2, Plus, Save } from 'lucide-react';
 
 const pickSchema = z.object({
@@ -19,13 +20,13 @@ const pickSchema = z.object({
   league: z.string().min(1, 'Ligue requise'),
   match_date: z.string().min(1, 'Date du match requise'),
   bet_type: z.string().min(1, 'Type de pari requis'),
-  odds: z.string().min(1, 'Cote requise').transform((val) => parseFloat(val)),
-  confidence: z.enum(['low', 'medium', 'high']),
+  odds: z.string().min(1, 'Cote requise'),
+  confidence: z.number().min(0).max(100),
   analysis: z.string().optional(),
   status: z.enum(['pending', 'won', 'lost', 'void']),
 });
 
-type PickFormValues = z.input<typeof pickSchema>;
+type PickFormValues = z.infer<typeof pickSchema>;
 
 interface PickFormProps {
   editPick?: Pick;
@@ -53,33 +54,41 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
           status: editPick.status,
         }
       : {
-          sport: 'football' as SportType,
+          sport: 'football' as const,
           home_team: '',
           away_team: '',
           league: '',
           match_date: '',
           bet_type: '',
           odds: '',
-          confidence: 'medium' as ConfidenceLevel,
+          confidence: 50,
           analysis: '',
-          status: 'pending' as PickStatus,
+          status: 'pending' as const,
         },
   });
+
+  const confidenceValue = form.watch('confidence');
+
+  const getConfidenceColor = (value: number) => {
+    if (value >= 70) return 'text-emerald-500';
+    if (value >= 40) return 'text-blue-500';
+    return 'text-amber-500';
+  };
 
   const onSubmit = async (data: PickFormValues) => {
     setIsSubmitting(true);
     try {
       const pickData = {
         ...data,
-        odds: parseFloat(data.odds as unknown as string),
+        odds: parseFloat(data.odds),
         match_date: new Date(data.match_date).toISOString(),
         analysis: data.analysis || null,
       };
 
       if (editPick) {
-        await updatePick.mutateAsync({ id: editPick.id, ...pickData });
+        await updatePick.mutateAsync({ id: editPick.id, ...pickData } as any);
       } else {
-        await createPick.mutateAsync(pickData as Omit<Pick, 'id' | 'created_at' | 'updated_at'>);
+        await createPick.mutateAsync(pickData as any);
         form.reset();
       }
       onSuccess?.();
@@ -220,19 +229,31 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="confidence"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Niveau de Confiance</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Sélectionner" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="low">Faible</SelectItem>
-                        <SelectItem value="medium">Moyen</SelectItem>
-                        <SelectItem value="high">Élevé</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <FormLabel>
+                      Niveau de Confiance:{' '}
+                      <span className={`font-bold ${getConfidenceColor(confidenceValue)}`}>
+                        {confidenceValue}%
+                      </span>
+                    </FormLabel>
+                    <FormControl>
+                      <div className="pt-2 pb-1">
+                        <Slider
+                          min={0}
+                          max={100}
+                          step={1}
+                          value={[field.value]}
+                          onValueChange={(vals) => field.onChange(vals[0])}
+                          className="w-full"
+                        />
+                        <div className="flex justify-between mt-1 text-[10px] text-muted-foreground">
+                          <span>0%</span>
+                          <span>25%</span>
+                          <span>50%</span>
+                          <span>75%</span>
+                          <span>100%</span>
+                        </div>
+                      </div>
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}

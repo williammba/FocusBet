@@ -1,5 +1,5 @@
 export type SportType = 'football' | 'basketball';
-export type ConfidenceLevel = 'low' | 'medium' | 'high';
+export type ConfidenceLevel = number; // 0-100
 export type PickStatus = 'pending' | 'won' | 'lost' | 'void';
 export type CouponStatus = 'active' | 'won' | 'lost' | 'void';
 export type AppRole = 'admin' | 'user';
@@ -13,7 +13,7 @@ export interface Pick {
   match_date: string;
   bet_type: string;
   odds: number;
-  confidence: ConfidenceLevel;
+  confidence: number;
   analysis: string | null;
   status: PickStatus;
   created_at: string;

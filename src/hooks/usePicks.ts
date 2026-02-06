@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Pick, SportType } from '@/types/database';
+import { Pick } from '@/types/database';
+import type { SportType } from '@/types/database';
 import { toast } from 'sonner';
 
 export const usePicks = (sport?: SportType) => {
@@ -19,7 +20,7 @@ export const usePicks = (sport?: SportType) => {
       const { data, error } = await query;
 
       if (error) throw error;
-      return data as Pick[];
+      return data as unknown as Pick[];
     }
   });
 };
@@ -31,7 +32,7 @@ export const useCreatePick = () => {
     mutationFn: async (pick: Omit<Pick, 'id' | 'created_at' | 'updated_at'>) => {
       const { data, error } = await supabase
         .from('picks')
-        .insert(pick)
+        .insert(pick as any)
         .select()
         .single();
 
@@ -56,7 +57,7 @@ export const useUpdatePick = () => {
     mutationFn: async ({ id, ...pick }: Partial<Pick> & { id: string }) => {
       const { data, error } = await supabase
         .from('picks')
-        .update(pick)
+        .update(pick as any)
         .eq('id', id)
         .select()
         .single();

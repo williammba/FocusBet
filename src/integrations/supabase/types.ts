@@ -114,7 +114,7 @@ export type Database = {
           analysis: string | null
           away_team: string
           bet_type: string
-          confidence: Database["public"]["Enums"]["confidence_level"]
+          confidence: number
           created_at: string
           home_team: string
           id: string
@@ -129,7 +129,7 @@ export type Database = {
           analysis?: string | null
           away_team: string
           bet_type: string
-          confidence?: Database["public"]["Enums"]["confidence_level"]
+          confidence?: number
           created_at?: string
           home_team: string
           id?: string
@@ -144,7 +144,7 @@ export type Database = {
           analysis?: string | null
           away_team?: string
           bet_type?: string
-          confidence?: Database["public"]["Enums"]["confidence_level"]
+          confidence?: number
           created_at?: string
           home_team?: string
           id?: string

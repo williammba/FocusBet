@@ -37,7 +37,7 @@ export const useCoupons = () => {
 
           if (picksDataError) throw picksDataError;
 
-          return { ...coupon, picks: picks as Pick[] };
+          return { ...coupon, picks: picks as unknown as Pick[] };
         })
       );
 
@@ -80,7 +80,7 @@ export const useActiveCoupons = () => {
 
           if (picksDataError) throw picksDataError;
 
-          return { ...coupon, picks: picks as Pick[] };
+          return { ...coupon, picks: picks as unknown as Pick[] };
         })
       );
 

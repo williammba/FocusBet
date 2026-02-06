@@ -31,10 +31,16 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
     void: { labelKey: 'admin.void', className: 'bg-muted text-muted-foreground border-border' },
   };
 
-  const confidenceConfig = {
-    low: { labelKey: 'picks.confidenceLow', bars: 1, color: 'bg-amber-500' },
-    medium: { labelKey: 'picks.confidenceMedium', bars: 2, color: 'bg-blue-500' },
-    high: { labelKey: 'picks.confidenceHigh', bars: 3, color: 'bg-emerald-500' },
+  const getConfidenceColor = (value: number) => {
+    if (value >= 70) return 'bg-emerald-500';
+    if (value >= 40) return 'bg-blue-500';
+    return 'bg-amber-500';
+  };
+
+  const getConfidenceTextColor = (value: number) => {
+    if (value >= 70) return 'text-emerald-500';
+    if (value >= 40) return 'text-blue-500';
+    return 'text-amber-500';
   };
 
   const sportConfig = {
@@ -43,7 +49,6 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
   };
 
   const sport = sportConfig[pick.sport];
-  const confidence = confidenceConfig[pick.confidence];
   const status = statusConfig[pick.status];
 
   const handleToggleFavorite = (e: React.MouseEvent) => {
@@ -118,24 +123,17 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
       <div className="mx-3 sm:mx-4 mb-3 p-2.5 rounded-xl bg-muted/40 border border-border/50">
         <div className="flex items-center justify-between">
           {/* Confidence */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-1">
             <Trophy className="h-3.5 w-3.5 text-muted-foreground" />
             <span className="text-[10px] sm:text-xs text-muted-foreground">{t('picks.confidence')}</span>
-            <div className="flex items-center gap-0.5">
-              {[1, 2, 3].map((bar) => (
-                <div
-                  key={bar}
-                  className={`h-2.5 w-5 sm:w-6 rounded-sm transition-all ${
-                    bar <= confidence.bars ? confidence.color : 'bg-muted'
-                  }`}
-                />
-              ))}
+            <div className="flex-1 max-w-[80px] sm:max-w-[100px] h-2 bg-muted rounded-full overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all ${getConfidenceColor(pick.confidence)}`}
+                style={{ width: `${pick.confidence}%` }}
+              />
             </div>
-            <span className={`text-[10px] sm:text-xs font-semibold ${
-              pick.confidence === 'high' ? 'text-emerald-500' :
-              pick.confidence === 'medium' ? 'text-blue-500' : 'text-amber-500'
-            }`}>
-              {t(confidence.labelKey)}
+            <span className={`text-[10px] sm:text-xs font-bold ${getConfidenceTextColor(pick.confidence)}`}>
+              {pick.confidence}%
             </span>
           </div>
 
