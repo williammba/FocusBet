@@ -41,8 +41,8 @@
   },
   "picks": {
     "title": "Picks",
-    "footballTitle": "Football Picks",
-    "basketballTitle": "Basketball Picks",
+    "footballTitle": "Football",
+    "basketballTitle": "Basketball",
     "footballDesc": "Discover our best picks for football matches",
     "basketballDesc": "Discover our best picks for basketball matches",
     "noPicksAvailable": "No picks available",
