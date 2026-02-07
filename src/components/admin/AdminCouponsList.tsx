@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { useCoupons, useDeleteCoupon, useUpdateCoupon, useAddPickToCoupon, useRemovePickFromCoupon } from '@/hooks/useCoupons';
+import { useCoupons, useDeleteCoupon, useAddPickToCoupon, useRemovePickFromCoupon } from '@/hooks/useCoupons';
 import { usePicks } from '@/hooks/usePicks';
 import { CouponWithPicks, Pick } from '@/types/database';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { computeCouponStatus } from '@/lib/couponUtils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Trash2, AlertCircle, Ticket, Plus, X, CheckCircle2, XCircle, Clock, Ban, Settings2 } from 'lucide-react';
 import { format } from 'date-fns';
@@ -16,7 +16,7 @@ export const AdminCouponsList = () => {
   const { data: coupons, isLoading, error } = useCoupons();
   const { data: allPicks } = usePicks();
   const deleteCoupon = useDeleteCoupon();
-  const updateCoupon = useUpdateCoupon();
+  
   const addPickToCoupon = useAddPickToCoupon();
   const removePickFromCoupon = useRemovePickFromCoupon();
   
@@ -29,12 +29,6 @@ export const AdminCouponsList = () => {
     }
   };
 
-  const handleStatusChange = async (couponId: string, newStatus: string) => {
-    await updateCoupon.mutateAsync({ 
-      id: couponId, 
-      status: newStatus as 'active' | 'won' | 'lost' | 'void' 
-    });
-  };
 
   const handleAddPick = async (pickId: string) => {
     if (selectedCoupon) {
@@ -47,15 +41,15 @@ export const AdminCouponsList = () => {
     await removePickFromCoupon.mutateAsync({ couponId, pickId });
   };
 
-  const statusColors = {
-    active: 'bg-primary/10 text-primary',
+  const statusColors: Record<string, string> = {
+    pending: 'bg-amber-500/10 text-amber-600',
     won: 'bg-green-500/10 text-green-600',
     lost: 'bg-red-500/10 text-red-600',
     void: 'bg-gray-500/10 text-gray-600',
   };
 
-  const statusLabels = {
-    active: 'Actif',
+  const statusLabels: Record<string, string> = {
+    pending: 'En cours',
     won: 'Gagné',
     lost: 'Perdu',
     void: 'Annulé',
@@ -122,28 +116,14 @@ export const AdminCouponsList = () => {
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-3">
                       <h3 className="font-semibold">{coupon.name}</h3>
-                      <Badge className={statusColors[coupon.status]}>
-                        {statusLabels[coupon.status]}
+                      <Badge className={statusColors[computeCouponStatus(coupon)] || ''}>
+                        {statusLabels[computeCouponStatus(coupon)] || ''}
                       </Badge>
                       <span className="text-sm text-muted-foreground">
                         Cote totale: <span className="font-bold text-primary">{coupon.total_odds.toFixed(2)}</span>
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Select 
-                        value={coupon.status} 
-                        onValueChange={(value) => handleStatusChange(coupon.id, value)}
-                      >
-                        <SelectTrigger className="w-32">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="active">Actif</SelectItem>
-                          <SelectItem value="won">Gagné</SelectItem>
-                          <SelectItem value="lost">Perdu</SelectItem>
-                          <SelectItem value="void">Annulé</SelectItem>
-                        </SelectContent>
-                      </Select>
                       <Button
                         variant="outline"
                         size="icon"
