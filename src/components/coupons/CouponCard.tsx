@@ -68,9 +68,9 @@ export const CouponCard = ({ coupon }: CouponCardProps) => {
   };
 
   const status = statusConfig[computedStatus];
-  const wonCount = coupon.picks.filter(p => p.status === 'won').length;
+  const resolvedCount = coupon.picks.filter(p => p.status !== 'pending').length;
   const totalCount = coupon.picks.length;
-  const progressPercent = totalCount > 0 ? (wonCount / totalCount) * 100 : 0;
+  const progressPercent = totalCount > 0 ? (resolvedCount / totalCount) * 100 : 0;
 
   return (
     <Card className="overflow-hidden rounded-2xl border-border/50 shadow-md hover:shadow-lg transition-all duration-300 bg-card">
@@ -118,7 +118,7 @@ export const CouponCard = ({ coupon }: CouponCardProps) => {
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
             <div className="flex items-center gap-1.5">
               <span className="text-xs text-muted-foreground">{t('coupons.progress')}</span>
-              <span className="font-bold text-sm">{wonCount}/{totalCount}</span>
+              <span className="font-bold text-sm">{resolvedCount}/{totalCount}</span>
             </div>
             {/* Mini progress bar */}
             {totalCount > 0 && (

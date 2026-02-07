@@ -106,15 +106,15 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
       </div>
 
       {/* Info row: Bet type + Odds + Status */}
-      <div className="flex items-center gap-2 px-3 sm:px-4 pb-2.5 flex-wrap">
-        <Badge variant="outline" className="text-[10px] sm:text-xs font-medium border-primary/30 h-6 px-2">
+      <div className="flex items-center justify-between px-3 sm:px-4 pb-2.5">
+        <Badge variant="outline" className="text-[10px] sm:text-xs font-medium border-primary/30 h-6 px-2 shrink-0">
           {pick.bet_type}
         </Badge>
-        <div className="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded-md">
+        <div className="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded-md shrink-0">
           <Zap className="h-3 w-3 text-primary" />
           <span className="font-black text-xs sm:text-sm text-primary">{pick.odds.toFixed(2)}</span>
         </div>
-        <Badge variant="outline" className={`text-[10px] sm:text-xs font-semibold ml-auto ${status.className}`}>
+        <Badge variant="outline" className={`text-[10px] sm:text-xs font-semibold shrink-0 ${status.className}`}>
           {t(status.labelKey)}{'suffix' in status ? status.suffix : ''}
         </Badge>
       </div>
