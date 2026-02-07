@@ -41,8 +41,8 @@
   },
   "picks": {
     "title": "Pronostics",
-    "footballTitle": "Pronostics Football",
-    "basketballTitle": "Pronostics Basketball",
+    "footballTitle": "Football",
+    "basketballTitle": "Basketball",
     "footballDesc": "Découvrez nos meilleurs pronostics pour les matchs de football",
     "basketballDesc": "Découvrez nos meilleurs pronostics pour les matchs de basketball",
     "noPicksAvailable": "Aucun pronostic disponible",
