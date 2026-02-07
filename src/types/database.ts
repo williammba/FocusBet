@@ -1,7 +1,7 @@
 export type SportType = 'football' | 'basketball';
 export type ConfidenceLevel = number; // 0-100
 export type PickStatus = 'pending' | 'won' | 'lost' | 'void';
-export type CouponStatus = 'active' | 'won' | 'lost' | 'void';
+export type CouponStatus = 'active' | 'won' | 'lost' | 'void' | 'pending';
 export type AppRole = 'admin' | 'user';
 
 export interface Pick {

@@ -69,7 +69,7 @@
     "noPicks": "Aucun match dans ce coupon",
     "totalOdds": "Cote totale",
     "progress": "Progression",
-    "active": "Actif",
+    "pending": "En cours",
     "won": "Gagné",
     "lost": "Perdu",
     "void": "Annulé"

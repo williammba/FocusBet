@@ -3,6 +3,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CouponWithPicks, Pick } from '@/types/database';
 import { Trophy, DollarSign, Clock, CheckCircle2, XCircle, Ban, TrendingUp, Zap } from 'lucide-react';
+import { computeCouponStatus } from '@/lib/couponUtils';
 import { format, Locale } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 
@@ -57,14 +58,16 @@ export const CouponCard = ({ coupon }: CouponCardProps) => {
   const { t, i18n } = useTranslation();
   const dateLocale = i18n.language === 'fr' ? fr : enUS;
 
+  const computedStatus = computeCouponStatus(coupon);
+
   const statusConfig = {
-    active: { label: t('coupons.active'), className: 'bg-primary/15 text-primary border-primary/30' },
     won: { label: t('coupons.won'), className: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' },
     lost: { label: t('coupons.lost'), className: 'bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30' },
     void: { label: t('coupons.void'), className: 'bg-muted text-muted-foreground border-border' },
+    pending: { label: t('coupons.pending', 'En cours'), className: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30' },
   };
 
-  const status = statusConfig[coupon.status];
+  const status = statusConfig[computedStatus];
   const wonCount = coupon.picks.filter(p => p.status === 'won').length;
   const totalCount = coupon.picks.length;
   const progressPercent = totalCount > 0 ? (wonCount / totalCount) * 100 : 0;

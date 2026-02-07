@@ -69,7 +69,7 @@
     "noPicks": "No picks in this coupon",
     "totalOdds": "Total odds",
     "progress": "Progress",
-    "active": "Active",
+    "pending": "In Progress",
     "won": "Won",
     "lost": "Lost",
     "void": "Void"
