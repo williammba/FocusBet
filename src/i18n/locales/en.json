@@ -26,7 +26,7 @@
     "registerError": "Registration error",
     "passwordMismatch": "Passwords do not match",
     "passwordTooShort": "Password must be at least 6 characters",
-    "welcomeDesc": "Sign in to access your favorites",
+    "welcomeDesc": "Sign in to access your picks",
     "createOrLogin": "Create an account or sign in to continue",
     "loggingIn": "Signing in...",
     "creating": "Creating...",
@@ -58,8 +58,7 @@
     "confidenceMedium": "Medium",
     "confidenceHigh": "High",
     "analysis": "Analysis",
-    "addToFavorites": "Add to favorites",
-    "removeFromFavorites": "Remove from favorites"
+    "analysis": "Analysis"
   },
   "coupons": {
     "title": "Coupons",

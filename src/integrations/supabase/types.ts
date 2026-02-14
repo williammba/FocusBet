@@ -80,35 +80,6 @@ export type Database = {
         }
         Relationships: []
       }
-      favorites: {
-        Row: {
-          created_at: string
-          id: string
-          pick_id: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          pick_id: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          pick_id?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "favorites_pick_id_fkey"
-            columns: ["pick_id"]
-            isOneToOne: false
-            referencedRelation: "picks"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       picks: {
         Row: {
           analysis: string | null

@@ -2,26 +2,19 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Pick } from '@/types/database';
-import { useAuth } from '@/contexts/AuthContext';
-import { useFavorites, useToggleFavorite } from '@/hooks/useFavorites';
-import { Star, Clock, Trophy, Zap, ChevronDown, ChevronUp } from 'lucide-react';
+import { Clock, Trophy, Zap, ChevronDown, ChevronUp } from 'lucide-react';
 import { format } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 import { useState } from 'react';
 
 interface PickCardProps {
   pick: Pick;
-  showFavoriteButton?: boolean;
 }
 
-export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => {
+export const PickCard = ({ pick }: PickCardProps) => {
   const { t, i18n } = useTranslation();
-  const { user } = useAuth();
-  const { data: favorites = [] } = useFavorites();
-  const { mutate: toggleFavorite, isPending } = useToggleFavorite();
   const [showAnalysis, setShowAnalysis] = useState(false);
 
-  const isFavorite = favorites.includes(pick.id);
   const dateLocale = i18n.language === 'fr' ? fr : enUS;
 
   const statusConfig = {
@@ -51,11 +44,6 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
   const sport = sportConfig[pick.sport];
   const status = statusConfig[pick.status];
 
-  const handleToggleFavorite = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!user) return;
-    toggleFavorite({ pickId: pick.id, isFavorite });
-  };
 
   const matchDate = new Date(pick.match_date);
 
@@ -64,7 +52,7 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
       {/* Sport accent bar */}
       <div className={`h-1 ${sport.barColor}`} />
 
-      {/* Header: League + Date + Favorite */}
+      {/* Header: League + Date */}
       <div className="flex items-center justify-between px-3 sm:px-4 pt-3 pb-1.5">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-base sm:text-lg shrink-0">{sport.icon}</span>
@@ -72,27 +60,9 @@ export const PickCard = ({ pick, showFavoriteButton = true }: PickCardProps) => 
             {pick.league}
           </span>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1 text-muted-foreground text-[10px] sm:text-xs">
-            <Clock className="h-3 w-3" />
-            <span>{format(matchDate, 'dd/MM · HH:mm', { locale: dateLocale })}</span>
-          </div>
-          {showFavoriteButton && user && (
-            <button
-              onClick={handleToggleFavorite}
-              disabled={isPending}
-              className="transition-transform hover:scale-110 disabled:opacity-50"
-              aria-label={isFavorite ? t('picks.removeFromFavorites') : t('picks.addToFavorites')}
-            >
-              <Star
-                className={`h-5 w-5 transition-colors ${
-                  isFavorite
-                    ? 'fill-amber-400 text-amber-400'
-                    : 'text-muted-foreground hover:text-amber-400'
-                }`}
-              />
-            </button>
-          )}
+        <div className="flex items-center gap-1 text-muted-foreground text-[10px] sm:text-xs shrink-0">
+          <Clock className="h-3 w-3" />
+          <span>{format(matchDate, 'dd/MM · HH:mm', { locale: dateLocale })}</span>
         </div>
       </div>
 
