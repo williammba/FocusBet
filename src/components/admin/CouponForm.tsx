@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -11,7 +12,7 @@ import { useCreateCoupon } from '@/hooks/useCoupons';
 import { Loader2, Plus, Ticket } from 'lucide-react';
 
 const couponSchema = z.object({
-  name: z.string().min(1, 'Nom du coupon requis'),
+  name: z.string().min(1, 'Required'),
   description: z.string().optional(),
 });
 
@@ -22,6 +23,7 @@ interface CouponFormProps {
 }
 
 export const CouponForm = ({ onSuccess }: CouponFormProps) => {
+  const { t } = useTranslation();
   const createCoupon = useCreateCoupon();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -49,7 +51,7 @@ export const CouponForm = ({ onSuccess }: CouponFormProps) => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Ticket className="h-5 w-5" />
-          Nouveau Coupon
+          {t('admin.createCoupon', 'Nouveau Coupon')}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -60,9 +62,9 @@ export const CouponForm = ({ onSuccess }: CouponFormProps) => {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nom du coupon</FormLabel>
+                  <FormLabel>{t('admin.couponName', 'Nom du coupon')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Ex: Coupon Weekend, Ligue des Champions..." {...field} />
+                    <Input placeholder={t('admin.couponNamePlaceholder', 'Ex: Coupon Weekend, Ligue des Champions...')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -74,10 +76,10 @@ export const CouponForm = ({ onSuccess }: CouponFormProps) => {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description (optionnel)</FormLabel>
+                  <FormLabel>{t('admin.couponDescription', 'Description')} ({t('admin.optional', 'optionnel')})</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Description du coupon..."
+                      placeholder={t('admin.couponDescPlaceholder', 'Description du coupon...')}
                       className="min-h-[80px]"
                       {...field}
                     />
@@ -91,12 +93,12 @@ export const CouponForm = ({ onSuccess }: CouponFormProps) => {
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Création...
+                  {t('common.loading')}
                 </>
               ) : (
                 <>
                   <Plus className="mr-2 h-4 w-4" />
-                  Créer le coupon
+                  {t('common.create')}
                 </>
               )}
             </Button>

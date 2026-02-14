@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { usePicks, useDeletePick } from '@/hooks/usePicks';
 import { PickForm } from './PickForm';
 import { Pick } from '@/types/database';
@@ -10,15 +11,17 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { Edit2, Trash2, AlertCircle, ListChecks } from 'lucide-react';
 import { format } from 'date-fns';
-import { fr } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 
 export const AdminPicksList = () => {
+  const { t, i18n } = useTranslation();
+  const dateLocale = i18n.language === 'fr' ? fr : enUS;
   const { data: picks, isLoading, error } = usePicks();
   const deletePick = useDeletePick();
   const [editingPick, setEditingPick] = useState<Pick | null>(null);
 
   const handleDelete = async (id: string) => {
-    if (confirm('Êtes-vous sûr de vouloir supprimer ce pronostic ?')) {
+    if (confirm(t('admin.deleteConfirm'))) {
       await deletePick.mutateAsync(id);
     }
   };
@@ -30,18 +33,11 @@ export const AdminPicksList = () => {
     void: 'bg-gray-500/10 text-gray-600',
   };
 
-  const statusLabels = {
-    pending: 'En attente',
-    won: 'Gagné',
-    lost: 'Perdu',
-    void: 'Annulé',
-  };
-
   if (isLoading) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Chargement...</CardTitle>
+          <CardTitle>{t('common.loading')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
@@ -59,7 +55,7 @@ export const AdminPicksList = () => {
       <Card>
         <CardContent className="flex flex-col items-center justify-center py-8">
           <AlertCircle className="h-8 w-8 text-destructive mb-2" />
-          <p className="text-muted-foreground">Erreur lors du chargement des pronostics</p>
+          <p className="text-muted-foreground">{t('picks.loadError')}</p>
         </CardContent>
       </Card>
     );
@@ -71,26 +67,26 @@ export const AdminPicksList = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <ListChecks className="h-5 w-5" />
-            Gestion des pronostics ({picks?.length || 0})
+            {t('admin.picksList')} ({picks?.length || 0})
           </CardTitle>
         </CardHeader>
         <CardContent>
           {!picks || picks.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              Aucun pronostic. Créez-en un avec le formulaire ci-dessus.
+              {t('admin.noPicksAdmin')}
             </p>
           ) : (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Sport</TableHead>
-                    <TableHead>Match</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Pari</TableHead>
-                    <TableHead>Cote</TableHead>
-                    <TableHead>Statut</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>{t('admin.sport')}</TableHead>
+                    <TableHead>{t('admin.match')}</TableHead>
+                    <TableHead>{t('admin.date')}</TableHead>
+                    <TableHead>{t('picks.bet', 'Pari')}</TableHead>
+                    <TableHead>{t('picks.odds')}</TableHead>
+                    <TableHead>{t('admin.status')}</TableHead>
+                    <TableHead className="text-right">{t('admin.actions')}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -105,13 +101,13 @@ export const AdminPicksList = () => {
                         {pick.home_team} vs {pick.away_team}
                       </TableCell>
                       <TableCell className="text-muted-foreground">
-                        {format(new Date(pick.match_date), 'dd/MM/yyyy HH:mm', { locale: fr })}
+                        {format(new Date(pick.match_date), 'dd/MM/yyyy HH:mm', { locale: dateLocale })}
                       </TableCell>
                       <TableCell>{pick.bet_type}</TableCell>
                       <TableCell className="font-semibold">{pick.odds.toFixed(2)}</TableCell>
                       <TableCell>
                         <Badge className={statusColors[pick.status]}>
-                          {statusLabels[pick.status]}
+                          {t(`admin.${pick.status}`)}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
@@ -145,7 +141,7 @@ export const AdminPicksList = () => {
       <Dialog open={!!editingPick} onOpenChange={() => setEditingPick(null)}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Modifier le pronostic</DialogTitle>
+            <DialogTitle>{t('admin.editPick')}</DialogTitle>
           </DialogHeader>
           {editingPick && (
             <PickForm

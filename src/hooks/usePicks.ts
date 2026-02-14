@@ -37,6 +37,11 @@ export const useCreatePick = () => {
         .single();
 
       if (error) throw error;
+
+      // Trigger async translation
+      supabase.functions.invoke('translate', { body: { type: 'pick', id: data.id } })
+        .catch(err => console.error('Translation error:', err));
+
       return data;
     },
     onSuccess: () => {
@@ -63,6 +68,11 @@ export const useUpdatePick = () => {
         .single();
 
       if (error) throw error;
+
+      // Trigger async translation
+      supabase.functions.invoke('translate', { body: { type: 'pick', id } })
+        .catch(err => console.error('Translation error:', err));
+
       return data;
     },
     onSuccess: () => {

@@ -106,6 +106,11 @@ export const useCreateCoupon = () => {
         .single();
 
       if (error) throw error;
+
+      // Trigger async translation
+      supabase.functions.invoke('translate', { body: { type: 'coupon', id: data.id } })
+        .catch(err => console.error('Translation error:', err));
+
       return data;
     },
     onSuccess: () => {

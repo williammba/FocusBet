@@ -14,7 +14,10 @@ interface PickCardProps {
 export const PickCard = ({ pick }: PickCardProps) => {
   const { t, i18n } = useTranslation();
   const [showAnalysis, setShowAnalysis] = useState(false);
+  const isEn = i18n.language === 'en';
 
+  const betType = isEn && pick.bet_type_en ? pick.bet_type_en : pick.bet_type;
+  const analysis = isEn && pick.analysis_en ? pick.analysis_en : pick.analysis;
   const dateLocale = i18n.language === 'fr' ? fr : enUS;
 
   const statusConfig = {
@@ -78,7 +81,7 @@ export const PickCard = ({ pick }: PickCardProps) => {
       {/* Info row: Bet type + Odds + Status */}
       <div className="flex items-center justify-between px-3 sm:px-4 pb-2.5">
         <Badge variant="outline" className="text-[10px] sm:text-xs font-medium border-primary/30 h-6 px-2 shrink-0">
-          {pick.bet_type}
+          {betType}
         </Badge>
         <div className="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded-md shrink-0">
           <Zap className="h-3 w-3 text-primary" />
@@ -108,7 +111,7 @@ export const PickCard = ({ pick }: PickCardProps) => {
           </div>
 
           {/* Analysis toggle */}
-          {pick.analysis && (
+          {analysis && (
             <button
               onClick={() => setShowAnalysis(!showAnalysis)}
               className="flex items-center gap-0.5 text-[10px] sm:text-xs text-primary font-medium hover:underline"
@@ -120,9 +123,9 @@ export const PickCard = ({ pick }: PickCardProps) => {
         </div>
 
         {/* Analysis content */}
-        {showAnalysis && pick.analysis && (
+        {showAnalysis && analysis && (
           <div className="mt-2 pt-2 border-t border-border/50 text-xs sm:text-sm text-muted-foreground leading-relaxed animate-fade-in">
-            {pick.analysis}
+            {analysis}
           </div>
         )}
       </div>

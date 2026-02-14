@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useCoupons, useDeleteCoupon, useAddPickToCoupon, useRemovePickFromCoupon } from '@/hooks/useCoupons';
 import { usePicks } from '@/hooks/usePicks';
-import { CouponWithPicks, Pick } from '@/types/database';
+import { CouponWithPicks } from '@/types/database';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,9 +11,11 @@ import { computeCouponStatus } from '@/lib/couponUtils';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Trash2, AlertCircle, Ticket, Plus, X, CheckCircle2, XCircle, Clock, Ban, Settings2 } from 'lucide-react';
 import { format } from 'date-fns';
-import { fr } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 
 export const AdminCouponsList = () => {
+  const { t, i18n } = useTranslation();
+  const dateLocale = i18n.language === 'fr' ? fr : enUS;
   const { data: coupons, isLoading, error } = useCoupons();
   const { data: allPicks } = usePicks();
   const deleteCoupon = useDeleteCoupon();
@@ -24,11 +27,10 @@ export const AdminCouponsList = () => {
   const [showAddPick, setShowAddPick] = useState(false);
 
   const handleDelete = async (id: string) => {
-    if (confirm('Êtes-vous sûr de vouloir supprimer ce coupon ?')) {
+    if (confirm(t('admin.deleteCouponConfirm', 'Are you sure you want to delete this coupon?'))) {
       await deleteCoupon.mutateAsync(id);
     }
   };
-
 
   const handleAddPick = async (pickId: string) => {
     if (selectedCoupon) {
@@ -48,13 +50,6 @@ export const AdminCouponsList = () => {
     void: 'bg-gray-500/10 text-gray-600',
   };
 
-  const statusLabels: Record<string, string> = {
-    pending: 'En cours',
-    won: 'Gagné',
-    lost: 'Perdu',
-    void: 'Annulé',
-  };
-
   const pickStatusConfig = {
     pending: { icon: Clock, color: 'text-amber-500' },
     won: { icon: CheckCircle2, color: 'text-green-500' },
@@ -66,7 +61,7 @@ export const AdminCouponsList = () => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Chargement...</CardTitle>
+          <CardTitle>{t('common.loading')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
@@ -84,13 +79,12 @@ export const AdminCouponsList = () => {
       <Card>
         <CardContent className="flex flex-col items-center justify-center py-8">
           <AlertCircle className="h-8 w-8 text-destructive mb-2" />
-          <p className="text-muted-foreground">Erreur lors du chargement des coupons</p>
+          <p className="text-muted-foreground">{t('picks.loadError')}</p>
         </CardContent>
       </Card>
     );
   }
 
-  // Get picks not in the selected coupon
   const availablePicks = allPicks?.filter(
     pick => !selectedCoupon?.picks.some(p => p.id === pick.id)
   ) || [];
@@ -101,13 +95,13 @@ export const AdminCouponsList = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Ticket className="h-5 w-5" />
-            Gestion des coupons ({coupons?.length || 0})
+            {t('admin.couponsList', 'Gestion des coupons')} ({coupons?.length || 0})
           </CardTitle>
         </CardHeader>
         <CardContent>
           {!coupons || coupons.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              Aucun coupon. Créez-en un avec le formulaire ci-dessus.
+              {t('admin.noCouponsAdmin', 'Aucun coupon. Créez-en un avec le formulaire ci-dessus.')}
             </p>
           ) : (
             <div className="space-y-4">
@@ -117,10 +111,10 @@ export const AdminCouponsList = () => {
                     <div className="flex items-center gap-3">
                       <h3 className="font-semibold">{coupon.name}</h3>
                       <Badge className={statusColors[computeCouponStatus(coupon)] || ''}>
-                        {statusLabels[computeCouponStatus(coupon)] || ''}
+                        {t(`coupons.${computeCouponStatus(coupon)}`)}
                       </Badge>
                       <span className="text-sm text-muted-foreground">
-                        Cote totale: <span className="font-bold text-primary">{coupon.total_odds.toFixed(2)}</span>
+                        {t('coupons.totalOdds')}: <span className="font-bold text-primary">{coupon.total_odds.toFixed(2)}</span>
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -149,11 +143,10 @@ export const AdminCouponsList = () => {
                     <p className="text-sm text-muted-foreground mb-3">{coupon.description}</p>
                   )}
 
-                  {/* Picks in coupon */}
                   <div className="space-y-2">
                     {coupon.picks.length === 0 ? (
                       <p className="text-sm text-muted-foreground text-center py-2">
-                        Aucun match dans ce coupon
+                        {t('coupons.noPicks')}
                       </p>
                     ) : (
                       coupon.picks.map((pick) => {
@@ -198,19 +191,18 @@ export const AdminCouponsList = () => {
         </CardContent>
       </Card>
 
-      {/* Add Pick Dialog */}
       <Dialog open={showAddPick} onOpenChange={setShowAddPick}>
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Settings2 className="h-5 w-5" />
-              Ajouter un match à "{selectedCoupon?.name}"
+              {t('admin.addPickToCoupon', 'Add a pick to')} "{selectedCoupon?.name}"
             </DialogTitle>
           </DialogHeader>
           
           {availablePicks.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              Tous les matchs sont déjà dans ce coupon ou aucun match disponible.
+              {t('admin.noAvailablePicks', 'All picks are already in this coupon or no picks available.')}
             </p>
           ) : (
             <div className="space-y-2">
@@ -231,7 +223,7 @@ export const AdminCouponsList = () => {
                     <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
                       <span>{pick.league}</span>
                       <span>•</span>
-                      <span>{format(new Date(pick.match_date), 'dd/MM/yyyy HH:mm', { locale: fr })}</span>
+                      <span>{format(new Date(pick.match_date), 'dd/MM/yyyy HH:mm', { locale: dateLocale })}</span>
                       <span>•</span>
                       <span>{pick.bet_type}</span>
                       <span>•</span>
@@ -244,7 +236,7 @@ export const AdminCouponsList = () => {
                     disabled={addPickToCoupon.isPending}
                   >
                     <Plus className="h-4 w-4 mr-1" />
-                    Ajouter
+                    {t('admin.add', 'Ajouter')}
                   </Button>
                 </div>
               ))}

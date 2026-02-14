@@ -74,8 +74,8 @@ const Admin = () => {
 
         <Tabs defaultValue="picks" className="space-y-6">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="picks">Pronostics</TabsTrigger>
-            <TabsTrigger value="coupons">Coupons</TabsTrigger>
+            <TabsTrigger value="picks">{t('admin.picks')}</TabsTrigger>
+            <TabsTrigger value="coupons">{t('admin.coupons')}</TabsTrigger>
           </TabsList>
           
           <TabsContent value="picks" className="space-y-8">

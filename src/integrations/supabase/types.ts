@@ -54,8 +54,10 @@ export type Database = {
         Row: {
           created_at: string
           description: string | null
+          description_en: string | null
           id: string
           name: string
+          name_en: string | null
           status: string
           total_odds: number
           updated_at: string
@@ -63,8 +65,10 @@ export type Database = {
         Insert: {
           created_at?: string
           description?: string | null
+          description_en?: string | null
           id?: string
           name: string
+          name_en?: string | null
           status?: string
           total_odds?: number
           updated_at?: string
@@ -72,8 +76,10 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string | null
+          description_en?: string | null
           id?: string
           name?: string
+          name_en?: string | null
           status?: string
           total_odds?: number
           updated_at?: string
@@ -83,8 +89,10 @@ export type Database = {
       picks: {
         Row: {
           analysis: string | null
+          analysis_en: string | null
           away_team: string
           bet_type: string
+          bet_type_en: string | null
           confidence: number
           created_at: string
           home_team: string
@@ -98,8 +106,10 @@ export type Database = {
         }
         Insert: {
           analysis?: string | null
+          analysis_en?: string | null
           away_team: string
           bet_type: string
+          bet_type_en?: string | null
           confidence?: number
           created_at?: string
           home_team: string
@@ -113,8 +123,10 @@ export type Database = {
         }
         Update: {
           analysis?: string | null
+          analysis_en?: string | null
           away_team?: string
           bet_type?: string
+          bet_type_en?: string | null
           confidence?: number
           created_at?: string
           home_team?: string

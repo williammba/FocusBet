@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,12 +16,12 @@ import { Loader2, Plus, Save } from 'lucide-react';
 
 const pickSchema = z.object({
   sport: z.enum(['football', 'basketball']),
-  home_team: z.string().min(1, 'Équipe domicile requise'),
-  away_team: z.string().min(1, 'Équipe extérieur requise'),
-  league: z.string().min(1, 'Ligue requise'),
-  match_date: z.string().min(1, 'Date du match requise'),
-  bet_type: z.string().min(1, 'Type de pari requis'),
-  odds: z.string().min(1, 'Cote requise'),
+  home_team: z.string().min(1, 'Required'),
+  away_team: z.string().min(1, 'Required'),
+  league: z.string().min(1, 'Required'),
+  match_date: z.string().min(1, 'Required'),
+  bet_type: z.string().min(1, 'Required'),
+  odds: z.string().min(1, 'Required'),
   confidence: z.number().min(0).max(100),
   analysis: z.string().optional(),
   status: z.enum(['pending', 'won', 'lost', 'void']),
@@ -34,6 +35,7 @@ interface PickFormProps {
 }
 
 export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
+  const { t } = useTranslation();
   const createPick = useCreatePick();
   const updatePick = useUpdatePick();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -104,12 +106,12 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
           {editPick ? (
             <>
               <Save className="h-5 w-5" />
-              Modifier le pronostic
+              {t('admin.editPick')}
             </>
           ) : (
             <>
               <Plus className="h-5 w-5" />
-              Nouveau pronostic
+              {t('admin.createPick')}
             </>
           )}
         </CardTitle>
@@ -123,11 +125,11 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="sport"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Sport</FormLabel>
+                    <FormLabel>{t('admin.sport')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Sélectionner un sport" />
+                          <SelectValue />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -145,9 +147,9 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="league"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Ligue / Compétition</FormLabel>
+                    <FormLabel>{t('admin.league', 'Ligue / Compétition')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: Ligue 1, NBA, etc." {...field} />
+                      <Input placeholder={t('admin.leaguePlaceholder', 'Ex: Ligue 1, NBA...')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -159,9 +161,9 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="home_team"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Équipe Domicile</FormLabel>
+                    <FormLabel>{t('admin.homeTeam', 'Équipe Domicile')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Équipe à domicile" {...field} />
+                      <Input placeholder={t('admin.homeTeamPlaceholder', 'Équipe à domicile')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -173,9 +175,9 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="away_team"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Équipe Extérieur</FormLabel>
+                    <FormLabel>{t('admin.awayTeam', 'Équipe Extérieur')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Équipe à l'extérieur" {...field} />
+                      <Input placeholder={t('admin.awayTeamPlaceholder', 'Équipe à l\'extérieur')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -187,7 +189,7 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="match_date"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Date et Heure du Match</FormLabel>
+                    <FormLabel>{t('admin.matchDate', 'Date et Heure du Match')}</FormLabel>
                     <FormControl>
                       <Input type="datetime-local" {...field} />
                     </FormControl>
@@ -201,9 +203,9 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="bet_type"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Type de Pari</FormLabel>
+                    <FormLabel>{t('admin.betType', 'Type de Pari')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="Ex: Victoire domicile, +2.5 buts" {...field} />
+                      <Input placeholder={t('admin.betTypePlaceholder', 'Ex: Victoire domicile, +2.5 buts')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -215,7 +217,7 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="odds"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Cote</FormLabel>
+                    <FormLabel>{t('picks.odds', 'Cote')}</FormLabel>
                     <FormControl>
                       <Input type="number" step="0.01" min="1" placeholder="1.50" {...field} />
                     </FormControl>
@@ -230,7 +232,7 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>
-                      Niveau de Confiance:{' '}
+                      {t('picks.confidence')}:{' '}
                       <span className={`font-bold ${getConfidenceColor(confidenceValue)}`}>
                         {confidenceValue}%
                       </span>
@@ -264,18 +266,18 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
                 name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Statut</FormLabel>
+                    <FormLabel>{t('admin.status')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Sélectionner" />
+                          <SelectValue />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="pending">En attente</SelectItem>
-                        <SelectItem value="won">Gagné</SelectItem>
-                        <SelectItem value="lost">Perdu</SelectItem>
-                        <SelectItem value="void">Annulé</SelectItem>
+                        <SelectItem value="pending">{t('admin.pending')}</SelectItem>
+                        <SelectItem value="won">{t('admin.won')}</SelectItem>
+                        <SelectItem value="lost">{t('admin.lost')}</SelectItem>
+                        <SelectItem value="void">{t('admin.void')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -289,10 +291,10 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
               name="analysis"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Analyse (optionnel)</FormLabel>
+                  <FormLabel>{t('picks.analysis')} ({t('admin.optional', 'optionnel')})</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Votre analyse et justification du pronostic..."
+                      placeholder={t('admin.analysisPlaceholder', 'Votre analyse et justification du pronostic...')}
                       className="min-h-[100px]"
                       {...field}
                     />
@@ -306,12 +308,12 @@ export const PickForm = ({ editPick, onSuccess }: PickFormProps) => {
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  {editPick ? 'Modification...' : 'Création...'}
+                  {t('common.loading')}
                 </>
               ) : (
                 <>
                   {editPick ? <Save className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
-                  {editPick ? 'Enregistrer les modifications' : 'Ajouter le pronostic'}
+                  {editPick ? t('common.save') : t('common.create')}
                 </>
               )}
             </Button>
