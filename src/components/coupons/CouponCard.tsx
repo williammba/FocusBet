@@ -11,7 +11,7 @@ interface CouponCardProps {
   coupon: CouponWithPicks;
 }
 
-const CouponPickItem = ({ pick, locale }: { pick: Pick; locale: Locale }) => {
+const CouponPickItem = ({ pick, locale, isEn }: { pick: Pick; locale: Locale; isEn: boolean }) => {
   const matchDate = new Date(pick.match_date);
 
   const statusConfig = {
@@ -42,7 +42,7 @@ const CouponPickItem = ({ pick, locale }: { pick: Pick; locale: Locale }) => {
         </div>
         <div className="flex items-center gap-2 mt-1">
           <Badge variant="outline" className="text-[10px] sm:text-xs px-1.5 py-0 h-5 font-medium border-primary/30 text-foreground">
-            {pick.bet_type}
+            {isEn && pick.bet_type_en ? pick.bet_type_en : pick.bet_type}
           </Badge>
           <span className="text-[10px] sm:text-xs font-bold text-accent">{pick.odds.toFixed(2)}</span>
         </div>
@@ -56,6 +56,7 @@ const CouponPickItem = ({ pick, locale }: { pick: Pick; locale: Locale }) => {
 
 export const CouponCard = ({ coupon }: CouponCardProps) => {
   const { t, i18n } = useTranslation();
+  const isEn = i18n.language === 'en';
   const dateLocale = i18n.language === 'fr' ? fr : enUS;
 
   const computedStatus = computeCouponStatus(coupon);
@@ -85,9 +86,13 @@ export const CouponCard = ({ coupon }: CouponCardProps) => {
               <Trophy className="h-4.5 w-4.5 text-primary" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-bold text-sm sm:text-base truncate">{coupon.name}</h3>
-              {coupon.description && (
-                <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{coupon.description}</p>
+              <h3 className="font-bold text-sm sm:text-base truncate">
+                {isEn && coupon.name_en ? coupon.name_en : coupon.name}
+              </h3>
+              {(isEn ? coupon.description_en || coupon.description : coupon.description) && (
+                <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
+                  {isEn && coupon.description_en ? coupon.description_en : coupon.description}
+                </p>
               )}
             </div>
           </div>
@@ -105,7 +110,7 @@ export const CouponCard = ({ coupon }: CouponCardProps) => {
           </p>
         ) : (
           coupon.picks.map((pick) => (
-            <CouponPickItem key={pick.id} pick={pick} locale={dateLocale} />
+            <CouponPickItem key={pick.id} pick={pick} locale={dateLocale} isEn={isEn} />
           ))
         )}
       </div>

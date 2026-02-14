@@ -12,9 +12,11 @@ export interface Pick {
   league: string;
   match_date: string;
   bet_type: string;
+  bet_type_en: string | null;
   odds: number;
   confidence: number;
   analysis: string | null;
+  analysis_en: string | null;
   status: PickStatus;
   created_at: string;
   updated_at: string;
@@ -23,7 +25,9 @@ export interface Pick {
 export interface Coupon {
   id: string;
   name: string;
+  name_en: string | null;
   description: string | null;
+  description_en: string | null;
   total_odds: number;
   status: CouponStatus;
   created_at: string;
@@ -39,13 +43,6 @@ export interface CouponPick {
 
 export interface CouponWithPicks extends Coupon {
   picks: Pick[];
-}
-
-export interface Favorite {
-  id: string;
-  user_id: string;
-  pick_id: string;
-  created_at: string;
 }
 
 export interface UserRole {
