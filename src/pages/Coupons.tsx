@@ -6,7 +6,8 @@ import { useActiveCoupons } from '@/hooks/useCoupons';
 import { useAuth } from '@/contexts/AuthContext';
 import { Navigate } from 'react-router-dom';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Ticket, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
+import ticketIcon from '@/assets/icons/ticket.jpg';
 
 const Coupons = () => {
   const { t } = useTranslation();
@@ -39,8 +40,8 @@ const Coupons = () => {
       <main className="container mx-auto px-3 sm:px-4 py-4 sm:py-8">
         <div className="mb-4 sm:mb-8">
           <div className="flex items-center gap-2 sm:gap-3 mb-2">
-            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-primary/20 shrink-0">
-              <Ticket className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-primary/20 shrink-0 overflow-hidden">
+              <img src={ticketIcon} alt="Coupons" className="h-full w-full object-cover" />
             </div>
             <div className="min-w-0">
               <h1 className="text-xl sm:text-3xl font-bold truncate">{t('coupons.title')}</h1>
@@ -65,7 +66,7 @@ const Coupons = () => {
           </div>
         ) : !coupons || coupons.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <Ticket className="h-12 w-12 text-muted-foreground mb-4" />
+            <img src={ticketIcon} alt="Coupons" className="h-12 w-12 rounded-full object-cover mb-4" />
             <h3 className="text-lg font-semibold">{t('coupons.noCoupons')}</h3>
             <p className="text-muted-foreground">
               {t('coupons.noCouponsDesc')}

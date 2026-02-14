@@ -7,7 +7,8 @@ import { CouponForm } from '@/components/admin/CouponForm';
 import { AdminCouponsList } from '@/components/admin/AdminCouponsList';
 import { useAuth } from '@/contexts/AuthContext';
 import { Navigate } from 'react-router-dom';
-import { Shield, AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
+import adminIcon from '@/assets/icons/admin.jpg';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
@@ -59,8 +60,8 @@ const Admin = () => {
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-              <Shield className="h-6 w-6 text-primary" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 overflow-hidden">
+              <img src={adminIcon} alt="Admin" className="h-full w-full object-cover" />
             </div>
             <div>
               <h1 className="text-3xl font-bold">{t('admin.title')}</h1>
