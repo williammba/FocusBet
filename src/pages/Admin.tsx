@@ -42,9 +42,9 @@ const Admin = () => {
           <Card className="max-w-md mx-auto">
             <CardContent className="flex flex-col items-center justify-center py-12 text-center">
               <AlertTriangle className="h-12 w-12 text-destructive mb-4" />
-              <h2 className="text-xl font-semibold mb-2">{t('common.error')}</h2>
+              <h2 className="text-xl font-semibold mb-2">{t('admin.accessDenied')}</h2>
               <p className="text-muted-foreground">
-                {t('common.error')}
+                {t('admin.accessDeniedDesc')}
               </p>
             </CardContent>
           </Card>

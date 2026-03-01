@@ -31,7 +31,14 @@
     "loggingIn": "Signing in...",
     "creating": "Creating...",
     "continueWithGoogle": "Continue with Google",
-    "orContinueWith": "or continue with email"
+    "orContinueWith": "or continue with email",
+    "emailPlaceholder": "your@email.com",
+    "authFailed": "Authentication failed. Please try again.",
+    "unexpectedError": "An unexpected error occurred. Please try again.",
+    "invalidCredentials": "Invalid email or password",
+    "emailNotConfirmed": "Please check your email to confirm your account",
+    "userAlreadyRegistered": "An account with this email already exists",
+    "invalidEmail": "Please enter a valid email address"
   },
   "nav": {
     "football": "Football",
@@ -57,7 +64,9 @@
     "confidenceLow": "Low",
     "confidenceMedium": "Medium",
     "confidenceHigh": "High",
-    "analysis": "Analysis"
+    "analysis": "Analysis",
+    "showAnalysis": "Analysis",
+    "hideAnalysis": "Hide"
   },
   "coupons": {
     "title": "Coupons",
@@ -112,7 +121,32 @@
     "deleteCouponConfirm": "Are you sure you want to delete this coupon?",
     "addPickToCoupon": "Add a pick to",
     "noAvailablePicks": "All picks are already in this coupon or no picks available.",
-    "add": "Add"
+    "add": "Add",
+    "accessDenied": "Access denied",
+    "accessDeniedDesc": "You don't have the necessary permissions to access this page."
+  },
+  "toast": {
+    "pickCreated": "Pick added successfully!",
+    "pickCreateError": "Error adding pick",
+    "pickUpdated": "Pick updated successfully!",
+    "pickUpdateError": "Error updating pick",
+    "pickDeleted": "Pick deleted successfully!",
+    "pickDeleteError": "Error deleting pick",
+    "couponCreated": "Coupon created successfully!",
+    "couponCreateError": "Error creating coupon",
+    "couponUpdated": "Coupon updated!",
+    "couponUpdateError": "Error updating coupon",
+    "couponDeleted": "Coupon deleted!",
+    "couponDeleteError": "Error deleting coupon",
+    "pickAddedToCoupon": "Pick added to coupon!",
+    "pickAddToCouponError": "Error adding pick to coupon",
+    "pickRemovedFromCoupon": "Pick removed from coupon!",
+    "pickRemoveFromCouponError": "Error removing pick from coupon"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Oops! The page you're looking for doesn't exist.",
+    "backHome": "Return to Home"
   },
   "security": {
     "checking": "Security check...",

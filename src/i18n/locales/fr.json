@@ -31,7 +31,14 @@
     "loggingIn": "Connexion...",
     "creating": "Création...",
     "continueWithGoogle": "Continuer avec Google",
-    "orContinueWith": "ou continuer avec email"
+    "orContinueWith": "ou continuer avec email",
+    "emailPlaceholder": "votre@email.com",
+    "authFailed": "Échec de l'authentification. Veuillez réessayer.",
+    "unexpectedError": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+    "invalidCredentials": "Email ou mot de passe invalide",
+    "emailNotConfirmed": "Veuillez vérifier votre email pour confirmer votre compte",
+    "userAlreadyRegistered": "Un compte avec cet email existe déjà",
+    "invalidEmail": "Veuillez entrer une adresse email valide"
   },
   "nav": {
     "football": "Football",
@@ -57,7 +64,9 @@
     "confidenceLow": "Faible",
     "confidenceMedium": "Moyenne",
     "confidenceHigh": "Élevée",
-    "analysis": "Analyse"
+    "analysis": "Analyse",
+    "showAnalysis": "Analyse",
+    "hideAnalysis": "Masquer"
   },
   "coupons": {
     "title": "Coupons",
@@ -112,7 +121,32 @@
     "deleteCouponConfirm": "Êtes-vous sûr de vouloir supprimer ce coupon ?",
     "addPickToCoupon": "Ajouter un match à",
     "noAvailablePicks": "Tous les matchs sont déjà dans ce coupon ou aucun match disponible.",
-    "add": "Ajouter"
+    "add": "Ajouter",
+    "accessDenied": "Accès refusé",
+    "accessDeniedDesc": "Vous n'avez pas les permissions nécessaires pour accéder à cette page."
+  },
+  "toast": {
+    "pickCreated": "Pronostic ajouté avec succès !",
+    "pickCreateError": "Erreur lors de l'ajout du pronostic",
+    "pickUpdated": "Pronostic modifié avec succès !",
+    "pickUpdateError": "Erreur lors de la modification du pronostic",
+    "pickDeleted": "Pronostic supprimé avec succès !",
+    "pickDeleteError": "Erreur lors de la suppression du pronostic",
+    "couponCreated": "Coupon créé avec succès !",
+    "couponCreateError": "Erreur lors de la création du coupon",
+    "couponUpdated": "Coupon mis à jour !",
+    "couponUpdateError": "Erreur lors de la mise à jour du coupon",
+    "couponDeleted": "Coupon supprimé !",
+    "couponDeleteError": "Erreur lors de la suppression du coupon",
+    "pickAddedToCoupon": "Match ajouté au coupon !",
+    "pickAddToCouponError": "Erreur lors de l'ajout du match",
+    "pickRemovedFromCoupon": "Match retiré du coupon !",
+    "pickRemoveFromCouponError": "Erreur lors du retrait du match"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "Oups ! La page que vous recherchez n'existe pas.",
+    "backHome": "Retour à l'accueil"
   },
   "security": {
     "checking": "Vérification de sécurité...",

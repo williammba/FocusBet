@@ -14,16 +14,16 @@ import { toast } from 'sonner';
 import { Separator } from '@/components/ui/separator';
 
 // Sanitize auth error messages to prevent information leakage
-const getSafeErrorMessage = (errorMessage: string): string => {
+const getSafeErrorMessage = (errorMessage: string, t: (key: string) => string): string => {
   const safeErrors: Record<string, string> = {
-    'Invalid login credentials': 'Invalid email or password',
-    'Email not confirmed': 'Please check your email to confirm your account',
-    'Password should be at least 6 characters': 'Password must be at least 6 characters',
-    'User already registered': 'An account with this email already exists',
-    'Invalid email': 'Please enter a valid email address',
+    'Invalid login credentials': t('auth.invalidCredentials'),
+    'Email not confirmed': t('auth.emailNotConfirmed'),
+    'Password should be at least 6 characters': t('auth.passwordTooShort'),
+    'User already registered': t('auth.userAlreadyRegistered'),
+    'Invalid email': t('auth.invalidEmail'),
   };
   
-  return safeErrors[errorMessage] || 'Authentication failed. Please try again.';
+  return safeErrors[errorMessage] || t('auth.authFailed');
 };
 
 const Auth = () => {
@@ -45,13 +45,13 @@ const Auth = () => {
       
       if (error) {
         toast.error(t('auth.loginError'), {
-          description: getSafeErrorMessage(error.message),
+          description: getSafeErrorMessage(error.message, t),
         });
       }
     } catch (err) {
       console.error('Google sign-in error:', err);
       toast.error(t('auth.loginError'), {
-        description: 'An unexpected error occurred. Please try again.',
+        description: t('auth.unexpectedError'),
       });
     } finally {
       setIsGoogleLoading(false);
@@ -75,7 +75,7 @@ const Auth = () => {
     
     if (error) {
       toast.error(t('auth.loginError'), {
-        description: getSafeErrorMessage(error.message),
+        description: getSafeErrorMessage(error.message, t),
       });
     } else {
       toast.success(t('auth.loginSuccess'));
@@ -110,7 +110,7 @@ const Auth = () => {
     
     if (error) {
       toast.error(t('auth.registerError'), {
-        description: getSafeErrorMessage(error.message),
+        description: getSafeErrorMessage(error.message, t),
       });
     } else {
       toast.success(t('auth.registerSuccess'), {
@@ -206,7 +206,7 @@ const Auth = () => {
                           id="login-email"
                           name="email"
                           type="email"
-                          placeholder="votre@email.com"
+                          placeholder={t('auth.emailPlaceholder')}
                           className="pl-10"
                           required
                         />
@@ -292,7 +292,7 @@ const Auth = () => {
                           id="register-email"
                           name="email"
                           type="email"
-                          placeholder="votre@email.com"
+                          placeholder={t('auth.emailPlaceholder')}
                           className="pl-10"
                           required
                         />

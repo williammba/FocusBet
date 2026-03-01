@@ -116,7 +116,7 @@ export const PickCard = ({ pick }: PickCardProps) => {
               onClick={() => setShowAnalysis(!showAnalysis)}
               className="flex items-center gap-0.5 text-[10px] sm:text-xs text-primary font-medium hover:underline"
             >
-              {showAnalysis ? t('picks.hideAnalysis', 'Masquer') : t('picks.showAnalysis', 'Analyse')}
+              {showAnalysis ? t('picks.hideAnalysis') : t('picks.showAnalysis')}
               {showAnalysis ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
             </button>
           )}
