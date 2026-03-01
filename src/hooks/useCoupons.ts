@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Coupon, CouponWithPicks, Pick } from '@/types/database';
 import { toast } from 'sonner';
+import i18next from 'i18next';
 
 export const useCoupons = () => {
   return useQuery({
@@ -14,7 +15,6 @@ export const useCoupons = () => {
 
       if (couponsError) throw couponsError;
 
-      // Fetch picks for each coupon
       const couponsWithPicks: CouponWithPicks[] = await Promise.all(
         (coupons as Coupon[]).map(async (coupon) => {
           const { data: couponPicks, error: picksError } = await supabase
@@ -57,7 +57,6 @@ export const useActiveCoupons = () => {
 
       if (couponsError) throw couponsError;
 
-      // Fetch picks for each coupon
       const couponsWithPicks: CouponWithPicks[] = await Promise.all(
         (coupons as Coupon[]).map(async (coupon) => {
           const { data: couponPicks, error: picksError } = await supabase
@@ -115,10 +114,10 @@ export const useCreateCoupon = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['coupons'] });
-      toast.success('Coupon créé avec succès !');
+      toast.success(i18next.t('toast.couponCreated'));
     },
     onError: (error) => {
-      toast.error('Erreur lors de la création du coupon');
+      toast.error(i18next.t('toast.couponCreateError'));
       console.error('Error creating coupon:', error);
     }
   });
@@ -141,10 +140,10 @@ export const useUpdateCoupon = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['coupons'] });
-      toast.success('Coupon mis à jour !');
+      toast.success(i18next.t('toast.couponUpdated'));
     },
     onError: (error) => {
-      toast.error('Erreur lors de la mise à jour du coupon');
+      toast.error(i18next.t('toast.couponUpdateError'));
       console.error('Error updating coupon:', error);
     }
   });
@@ -164,10 +163,10 @@ export const useDeleteCoupon = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['coupons'] });
-      toast.success('Coupon supprimé !');
+      toast.success(i18next.t('toast.couponDeleted'));
     },
     onError: (error) => {
-      toast.error('Erreur lors de la suppression du coupon');
+      toast.error(i18next.t('toast.couponDeleteError'));
       console.error('Error deleting coupon:', error);
     }
   });
@@ -208,10 +207,10 @@ export const useAddPickToCoupon = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['coupons'] });
-      toast.success('Match ajouté au coupon !');
+      toast.success(i18next.t('toast.pickAddedToCoupon'));
     },
     onError: (error) => {
-      toast.error('Erreur lors de l\'ajout du match');
+      toast.error(i18next.t('toast.pickAddToCouponError'));
       console.error('Error adding pick to coupon:', error);
     }
   });
@@ -259,10 +258,10 @@ export const useRemovePickFromCoupon = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['coupons'] });
-      toast.success('Match retiré du coupon !');
+      toast.success(i18next.t('toast.pickRemovedFromCoupon'));
     },
     onError: (error) => {
-      toast.error('Erreur lors du retrait du match');
+      toast.error(i18next.t('toast.pickRemoveFromCouponError'));
       console.error('Error removing pick from coupon:', error);
     }
   });

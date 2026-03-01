@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Pick } from '@/types/database';
 import type { SportType } from '@/types/database';
 import { toast } from 'sonner';
+import i18next from 'i18next';
 
 export const usePicks = (sport?: SportType) => {
   return useQuery({
@@ -46,10 +47,10 @@ export const useCreatePick = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['picks'] });
-      toast.success('Pronostic ajouté avec succès !');
+      toast.success(i18next.t('toast.pickCreated'));
     },
     onError: (error) => {
-      toast.error('Erreur lors de l\'ajout du pronostic');
+      toast.error(i18next.t('toast.pickCreateError'));
       console.error('Error creating pick:', error);
     }
   });
@@ -77,10 +78,10 @@ export const useUpdatePick = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['picks'] });
-      toast.success('Pronostic modifié avec succès !');
+      toast.success(i18next.t('toast.pickUpdated'));
     },
     onError: (error) => {
-      toast.error('Erreur lors de la modification du pronostic');
+      toast.error(i18next.t('toast.pickUpdateError'));
       console.error('Error updating pick:', error);
     }
   });
@@ -100,10 +101,10 @@ export const useDeletePick = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['picks'] });
-      toast.success('Pronostic supprimé avec succès !');
+      toast.success(i18next.t('toast.pickDeleted'));
     },
     onError: (error) => {
-      toast.error('Erreur lors de la suppression du pronostic');
+      toast.error(i18next.t('toast.pickDeleteError'));
       console.error('Error deleting pick:', error);
     }
   });
