@@ -13,6 +13,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Loader2, Mail, Lock, User } from 'lucide-react';
 import { toast } from 'sonner';
 import { Separator } from '@/components/ui/separator';
+import { ForgotPasswordDialog } from '@/components/auth/ForgotPasswordDialog';
 
 // Sanitize auth error messages to prevent information leakage
 const getSafeErrorMessage = (errorMessage: string, t: (key: string) => string): string => {
@@ -33,6 +34,7 @@ const Auth = () => {
   const { signIn, signUp, user, loading: authLoading } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
   
   // Handle OAuth deep link redirects on Capacitor (Android/iOS)
   const { markOAuthStarted } = useCapacitorOAuth((loading) => {
@@ -251,7 +253,22 @@ const Auth = () => {
                         t('auth.loginButton')
                       )}
                     </Button>
+                    <div className="text-center">
+                      <button
+                        type="button"
+                        onClick={() => setShowForgotPassword(true)}
+                        className="text-sm text-primary hover:underline"
+                      >
+                        {t('auth.forgotPassword')}
+                      </button>
+                    </div>
                   </form>
+
+                  {/* Forgot Password Dialog */}
+                  <ForgotPasswordDialog
+                    open={showForgotPassword}
+                    onOpenChange={setShowForgotPassword}
+                  />
                 </TabsContent>
 
                 <TabsContent value="register" className="mt-6">

@@ -39,7 +39,19 @@
     "emailNotConfirmed": "Please check your email to confirm your account",
     "userAlreadyRegistered": "An account with this email already exists",
     "invalidEmail": "Please enter a valid email address",
-    "googleCancelled": "Google sign-in cancelled"
+    "googleCancelled": "Google sign-in cancelled",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordDesc": "Enter your email address to receive a reset link.",
+    "sendResetLink": "Send reset link",
+    "resetEmailSent": "A reset email has been sent. Check your inbox.",
+    "resetError": "Error sending reset email.",
+    "resetPassword": "Reset password",
+    "resetPasswordDesc": "Choose a new password for your account.",
+    "newPassword": "New password",
+    "updatePassword": "Update password",
+    "passwordUpdated": "Password updated! Redirecting...",
+    "resetUpdateError": "Error updating password.",
+    "invalidResetLink": "This reset link is invalid or has expired."
   },
   "nav": {
     "football": "Football",
