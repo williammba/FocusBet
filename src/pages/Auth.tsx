@@ -35,30 +35,41 @@ const Auth = () => {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   
   // Handle OAuth deep link redirects on Capacitor (Android/iOS)
-  useCapacitorOAuth();
+  const { markOAuthStarted } = useCapacitorOAuth((loading) => {
+    setIsGoogleLoading(loading);
+  });
 
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
+    markOAuthStarted();
     try {
-      // Use popup mode for mobile devices to avoid redirect issues
-      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-      
       const { error } = await lovable.auth.signInWithOAuth("google", {
         redirect_uri: `${window.location.origin}/`,
       });
       
       if (error) {
+        setIsGoogleLoading(false);
+        // Detect user cancellation from error message
+        const msg = error.message?.toLowerCase() || '';
+        if (msg.includes('cancel') || msg.includes('popup_closed') || msg.includes('user_cancelled') || msg.includes('access_denied')) {
+          toast.info(t('auth.googleCancelled'));
+        } else {
+          toast.error(t('auth.loginError'), {
+            description: getSafeErrorMessage(error.message, t),
+          });
+        }
+      }
+    } catch (err: any) {
+      setIsGoogleLoading(false);
+      const msg = err?.message?.toLowerCase() || '';
+      if (msg.includes('cancel') || msg.includes('popup_closed') || msg.includes('user_cancelled') || msg.includes('access_denied')) {
+        toast.info(t('auth.googleCancelled'));
+      } else {
+        console.error('Google sign-in error:', err);
         toast.error(t('auth.loginError'), {
-          description: getSafeErrorMessage(error.message, t),
+          description: t('auth.unexpectedError'),
         });
       }
-    } catch (err) {
-      console.error('Google sign-in error:', err);
-      toast.error(t('auth.loginError'), {
-        description: t('auth.unexpectedError'),
-      });
-    } finally {
-      setIsGoogleLoading(false);
     }
   };
 
