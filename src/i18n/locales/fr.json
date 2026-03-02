@@ -38,7 +38,8 @@
     "invalidCredentials": "Email ou mot de passe invalide",
     "emailNotConfirmed": "Veuillez vérifier votre email pour confirmer votre compte",
     "userAlreadyRegistered": "Un compte avec cet email existe déjà",
-    "invalidEmail": "Veuillez entrer une adresse email valide"
+    "invalidEmail": "Veuillez entrer une adresse email valide",
+    "googleCancelled": "Connexion Google annulée"
   },
   "nav": {
     "football": "Football",
